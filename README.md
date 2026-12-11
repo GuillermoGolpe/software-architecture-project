@@ -6,6 +6,8 @@ Backend para organizar Batallas de Aura entre Farmeadores habilitados por la CNA
 
 Obligatorio de Arquitectura de Software de Guillermo Golpe Pini, Federico Vareika y Felipe Lemos.
 
+En la letra el sistema se llamaba AURAMAX, y el código sigue usando ese nombre, por ejemplo en las métricas, la base de datos y el nombre del paquete.
+
 ## Qué hay en el repositorio
 
 | Dónde | Qué |
