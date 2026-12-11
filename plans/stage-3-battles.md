@@ -13,7 +13,7 @@ Crear batallas con Farmeadores habilitados y controlar su ciclo de vida.
 
 De `criteria.md`:
 
-- **Qué es AURAMAX:** una batalla de aura tiene tiradas, competidores (2 o más), puntajes, modalidad y reglas particulares. El Organizador crea y organiza batallas.
+- **Qué es el sistema:** una batalla de aura tiene tiradas, competidores (2 o más), puntajes, modalidad y reglas particulares. El Organizador crea y organiza batallas.
 - **Qué tiene que salir bien:** crear batallas e incluir participantes.
 - **Prioridades:** adecuación funcional, después fiabilidad y después eficiencia de desempeño. Hay picos de uso en batallas especiales, y no se puede sacrificar la disponibilidad.
 - **Procesamiento repetido:** solo se aguantan los duplicados que vienen de reintentos de servicios externos, no los del usuario.

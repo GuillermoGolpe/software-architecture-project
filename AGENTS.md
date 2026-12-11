@@ -1,4 +1,4 @@
-# AURAMAX: instrucciones para agentes
+# Proyecto de Arquitectura de Software: instrucciones para agentes
 
 Este archivo vale para cualquier agente de IA que trabaje en el repositorio.
 
@@ -12,7 +12,7 @@ Este archivo vale para cualquier agente de IA que trabaje en el repositorio.
 
 **Quién te habla.** Al empezar una sesión, identificá qué integrante te está hablando: usá `git config user.name` o preguntale. Toda respuesta sobre el código, ya sea generación o pregunta, empieza con su nombre, por ejemplo `Federico: ...`. Si en algún momento no sabés quién es, es señal de que perdiste contexto: preguntá y volvé a leer este archivo antes de seguir.
 
-**El proyecto.** AURAMAX es un backend para organizar Batallas de Aura entre Farmeadores habilitados por la CNA. Cada Tirada de Aura la evalúa una IA, un servicio aparte del backend que puede correr local con Ollama, y genera un Evento de Aura que modifica el puntaje.
+**El proyecto.** Es un backend para organizar Batallas de Aura entre Farmeadores habilitados por la CNA. Cada Tirada de Aura la evalúa una IA, un servicio aparte del backend que puede correr local con Ollama, y genera un Evento de Aura que modifica el puntaje.
 
 **El criterio del equipo** está en [`criteria.md`](criteria.md): cómo entendemos el problema, qué atributos priorizamos y qué creemos que conviene en cada área. Es la guía principal para cualquier propuesta.
 
@@ -203,7 +203,7 @@ npm run pm2:start     # compilar y levantar los procesos del servidor con PM2
 npm run pm2:stop      # bajar los procesos de PM2
 npm run pm2:ai-simulator  # reiniciar el worker de PM2 con el simulador de IA
 npm run pm2:ai-ollama     # reiniciar el worker de PM2 con Ollama
-docker compose --profile metrics up -d  # Prometheus (:9095) y Grafana (:3005, sin login, dashboard AURAMAX)
+docker compose --profile metrics up -d  # Prometheus (:9095) y Grafana (:3005, sin login, dashboard del proyecto)
 npm run k6 -- demo.js  # prueba de carga con k6: demo.js, normal.js o spike.js (necesita el sistema y Prometheus)
 npm run api-test      # colección de Bruno completa: el tramo con Ollama y el del simulador (necesita PM2, Ollama con el modelo y los simuladores de autenticación, CNA, IA y pagos)
 npm run api-test:ollama     # solo el tramo con Ollama

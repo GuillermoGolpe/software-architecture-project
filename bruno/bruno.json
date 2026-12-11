@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "name": "AURAMAX",
+  "name": "Software Architecture Project",
   "type": "collection",
   "ignore": ["node_modules", ".git"]
 }

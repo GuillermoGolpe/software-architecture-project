@@ -1,4 +1,4 @@
-# Requisitos de AURAMAX
+# Requisitos del sistema
 
 Resumen de la letra del obligatorio para consultar al diseñar. Si algo no está claro o falta, la letra manda: preguntá al equipo.
 

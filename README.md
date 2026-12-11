@@ -1,8 +1,8 @@
-# AURAMAX
+# Proyecto de Arquitectura de Software
 
 > **Nota:** esta es una copia del obligatorio de Arquitectura de Software que hicimos en equipo en la Universidad ORT Uruguay (2026). El repositorio original es privado y pertenece a la organización del curso. La copia tiene la versión final del código, sin el historial de commits ni la letra del obligatorio.
 
-Backend para organizar Batallas de Aura entre Farmeadores habilitados por la CNA. Cada Tirada de Aura la evalúa una IA (Ollama local), y AURAMAX genera con sus reglas y Skills el Evento de Aura que modifica el puntaje.
+Backend para organizar Batallas de Aura entre Farmeadores habilitados por la CNA. Cada Tirada de Aura la evalúa una IA (Ollama local), y el sistema genera con sus reglas y Skills el Evento de Aura que modifica el puntaje.
 
 Obligatorio de Arquitectura de Software de Guillermo Golpe Pini, Federico Vareika y Felipe Lemos.
 

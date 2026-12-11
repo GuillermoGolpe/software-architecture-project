@@ -2,7 +2,7 @@
   "name": "auramax",
   "version": "1.0.0",
   "private": true,
-  "description": "AURAMAX backend: Aura Battles between CNA-licensed Farmers",
+  "description": "Software architecture project: backend for Aura Battles between CNA-licensed Farmers",
   "engines": {
     "node": "^22"
   },

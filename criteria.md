@@ -8,7 +8,7 @@ Las líneas en *cursiva* son preguntas guía: reemplazalas por las respuestas de
 
 ## El problema en nuestras palabras
 
-### Qué es AURAMAX
+### Qué es el sistema
 
 Auramax es un sistema de gestion donde en el se organizan y compiten batallas de aura
 
