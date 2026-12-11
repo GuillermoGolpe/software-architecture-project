@@ -1,0 +1,34 @@
+meta {
+  name: The Admin creates Gaming, positive, epic = 2000
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "category": "Gaming",
+    "impact": "positive",
+    "magnitude": "epic",
+    "value": 2000
+  }
+}
+
+script:post-response {
+  bru.setVar("newGainRuleId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.value: eq 2000
+  res.body.inForce: eq true
+}

@@ -1,0 +1,24 @@
+meta {
+  name: The inventory before the lost answer
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{paymentsFailuresToken}}
+}
+
+script:post-response {
+  const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+  bru.setVar('paymentsFailuresBefore', item ? item.available : 0)
+}
+
+assert {
+  res.status: eq 200
+}

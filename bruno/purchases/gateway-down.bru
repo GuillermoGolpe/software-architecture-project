@@ -1,0 +1,19 @@
+meta {
+  name: The gateway goes down
+  type: http
+  seq: 19
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "down", "delayMs": 0 }
+}
+
+assert {
+  res.status: eq 200
+}

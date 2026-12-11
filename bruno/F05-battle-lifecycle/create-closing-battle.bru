@@ -1,0 +1,39 @@
+meta {
+  name: Create a battle whose window ends in a few seconds
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/battles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+body:json {
+  {
+    "modality": "uno contra uno",
+    "startsAt": "{{closingStartsAt}}",
+    "durationMinutes": 1,
+    "participantIds": ["{{firstFighterId}}", "{{secondFighterId}}"],
+    "ruleIds": ["{{battleRuleId}}"]
+  }
+}
+
+script:pre-request {
+  // Started 50 seconds ago with one minute: the window ends in 10 seconds.
+  bru.setVar("closingStartsAt", new Date(Date.now() - 50000).toISOString())
+}
+
+script:post-response {
+  bru.setVar("closingBattleId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq CREATED
+}

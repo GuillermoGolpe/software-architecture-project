@@ -1,0 +1,19 @@
+meta {
+  name: Deliver each notice once
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/delivery
+  body: json
+  auth: none
+}
+
+body:json {
+  { "delivery": "normal" }
+}
+
+assert {
+  res.status: eq 200
+}

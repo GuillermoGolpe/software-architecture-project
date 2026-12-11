@@ -1,0 +1,20 @@
+meta {
+  name: The history rejects a wrong limit
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/farmers/{{historyFarmerId}}/history?limit=51
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_LIMIT
+}

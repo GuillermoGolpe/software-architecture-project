@@ -1,0 +1,21 @@
+meta {
+  name: The CNA approves the first Farmer
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{firstFighterRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "APPROVED"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

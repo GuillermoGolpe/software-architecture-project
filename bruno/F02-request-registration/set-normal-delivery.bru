@@ -1,0 +1,21 @@
+meta {
+  name: Set normal delivery of notices
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/delivery
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "delivery": "normal"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

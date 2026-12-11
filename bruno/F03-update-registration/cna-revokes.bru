@@ -1,0 +1,22 @@
+meta {
+  name: The CNA revokes the licence (it arrives first)
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{registrationRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "REVOKED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.version: eq 5
+}

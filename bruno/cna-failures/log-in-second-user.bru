@@ -1,0 +1,26 @@
+meta {
+  name: Log in as the second user
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{cnaFailuresEmail}}",
+    "password": "demo-password"
+  }
+}
+
+script:post-response {
+  bru.setVar('cnaFailuresToken', res.body.token)
+}
+
+assert {
+  res.status: eq 201
+}

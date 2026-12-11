@@ -1,0 +1,32 @@
+meta {
+  name: List the rules in force
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/scoring-rules?inForce=true
+  body: none
+  auth: bearer
+}
+
+params:query {
+  inForce: true
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("leaves out the rule switched off and keeps the one in use", function () {
+    const ids = res.body.map((rule) => rule.id)
+    expect(ids).to.not.include(bru.getVar("ruleId"))
+    expect(ids).to.include(bru.getEnvVar("demoRuleInUseId"))
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

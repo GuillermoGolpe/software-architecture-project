@@ -1,0 +1,29 @@
+meta {
+  name: Set success mode
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "success",
+    "delayMs": 0
+  }
+}
+
+script:pre-request {
+  // A new id on every run, so the collection runs again against the same
+  // simulator.
+  bru.setVar("cnaRequestId", `demo-${Date.now()}`)
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq success
+}

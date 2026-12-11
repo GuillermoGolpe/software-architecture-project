@@ -1,0 +1,24 @@
+meta {
+  name: The same roll again: one Second Chance per roll
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/rolls/{{unruledRollId}}/second-chance
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{secondChanceId}}" }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq SECOND_CHANCE_ALREADY_USED
+}

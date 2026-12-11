@@ -1,0 +1,31 @@
+meta {
+  name: Repeat the same roll
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{rollKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Danced on the table at the graduation party",
+    "evidence": "https://example.com/aura-video"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{rollId}}
+}

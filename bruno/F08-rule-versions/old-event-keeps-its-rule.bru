@@ -1,0 +1,22 @@
+meta {
+  name: The event of F11 keeps the rule and the value it used (F8)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{momentsLeadRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.appliedRuleId: eq {{momentsGainRuleId}}
+  res.body.baseValue: eq 1000
+  res.body.result: eq 1000
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Request again after the observation
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/farmers/registration-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{secondFarmerToken}}
+}
+
+body:json {
+  {
+    "fullName": "Bruno Gómez",
+    "specialties": ["aura de hielo"]
+  }
+}
+
+script:post-response {
+  bru.setVar("rejectedRequestId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq PENDING
+}

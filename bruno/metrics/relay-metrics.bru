@@ -1,0 +1,20 @@
+meta {
+  name: The outbox relay exposes its metrics
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{relayMetricsUrl}}/metrics
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains auramax_process_cpu_seconds_total
+  res.body: contains auramax_rolls_pending
+  res.body: contains auramax_queue_jobs
+  res.body: contains auramax_purchases_pending
+  res.body: contains auramax_outbox_oldest_open_seconds
+}

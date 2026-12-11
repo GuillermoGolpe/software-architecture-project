@@ -1,0 +1,26 @@
+meta {
+  name: The Admin makes the Double Aura triple (F13)
+  type: http
+  seq: 18
+}
+
+patch {
+  url: {{baseUrl}}/skills/{{doubleAuraId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "effectValue": 3
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.effectValue: eq 3
+}

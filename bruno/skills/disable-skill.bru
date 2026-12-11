@@ -1,0 +1,20 @@
+meta {
+  name: Disable the Skill
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/skills/{{skillId}}/disable
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.enabled: eq false
+}

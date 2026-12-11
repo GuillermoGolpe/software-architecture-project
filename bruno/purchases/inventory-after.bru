@@ -1,0 +1,26 @@
+meta {
+  name: The inventory has exactly the units bought
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("duplicated notices delivered no extra units", function () {
+    const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+    expect(item.available).to.equal(bru.getVar('doubleAuraBefore') + 3)
+  })
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Evaluate a roll
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{aiSimulatorUrl}}/evaluations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "text": "Won the duel without taking damage",
+    "categories": [
+      { "name": "combat", "description": "Fights and duels" },
+      { "name": "style", "description": "Looks and attitude" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.category: isString
+  res.body.confidence: eq 0.9
+  res.body.isConcreteAction: eq true
+}

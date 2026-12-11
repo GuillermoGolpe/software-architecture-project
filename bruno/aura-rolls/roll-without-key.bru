@@ -1,0 +1,27 @@
+meta {
+  name: Roll without an Idempotency-Key
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Danced again",
+    "evidence": "https://example.com/aura-video"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_IDEMPOTENCY_KEY
+}

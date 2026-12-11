@@ -1,0 +1,23 @@
+meta {
+  name: Lift the suspension
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{cnaRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "APPROVED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq APPROVED
+  res.body.version: eq 4
+}

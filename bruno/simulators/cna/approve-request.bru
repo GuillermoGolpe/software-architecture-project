@@ -1,0 +1,24 @@
+meta {
+  name: Approve the request
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{cnaRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "APPROVED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq APPROVED
+  res.body.nationalFarmerNumber: isString
+  res.body.version: eq 2
+}

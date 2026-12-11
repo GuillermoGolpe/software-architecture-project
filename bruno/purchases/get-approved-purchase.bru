@@ -1,0 +1,20 @@
+meta {
+  name: The notice approved the purchase
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/purchases/{{pendingPurchaseId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq APPROVED
+}

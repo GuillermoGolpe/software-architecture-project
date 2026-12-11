@@ -1,0 +1,78 @@
+{
+  "name": "auramax",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AURAMAX backend: Aura Battles between CNA-licensed Farmers",
+  "engines": {
+    "node": "^22"
+  },
+  "scripts": {
+    "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file=.env dist/index.js",
+    "pm2:start": "npm run build && pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 delete ecosystem.config.js",
+    "pm2:ai-simulator": "pm2 restart ecosystem.config.js --only evaluation-worker --env simulator",
+    "pm2:ai-ollama": "pm2 restart ecosystem.config.js --only evaluation-worker --env ollama",
+    "outbox-relay": "node --env-file=.env dist/outbox-relay.js",
+    "evaluation-worker": "node --env-file=.env dist/evaluation-worker.js",
+    "scoring-worker": "node --env-file=.env dist/scoring-worker.js",
+    "purchases-checker": "node --env-file=.env dist/purchases-checker.js",
+    "auth-simulator": "node --env-file=.env dist/simulators/auth/index.js",
+    "ai-simulator": "node --env-file=.env dist/simulators/ai/index.js",
+    "auth-keys": "npm run build && node dist/simulators/shared/generate-keys.js AUTH",
+    "cna-simulator": "node --env-file=.env dist/simulators/cna/index.js",
+    "cna-keys": "npm run build && node dist/simulators/shared/generate-keys.js CNA",
+    "payments-simulator": "node --env-file=.env dist/simulators/payments/index.js",
+    "payments-keys": "npm run build && node dist/simulators/shared/generate-keys.js PAYMENTS",
+    "db:migrate": "npm run build && node --env-file=.env node_modules/sequelize-cli/lib/sequelize db:migrate",
+    "db:seed": "npm run build && node --env-file=.env node_modules/sequelize-cli/lib/sequelize db:seed:all",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "jest --selectProjects unit",
+    "test:integration": "npm run build && node --env-file=.env node_modules/jest/bin/jest.js --selectProjects integration --runInBand",
+    "test:consistency": "node --env-file=.env node_modules/jest/bin/jest.js --selectProjects consistency --runInBand",
+    "lint": "eslint --cache src test && depcruise --ts-config tsconfig.json src test",
+    "duplication": "jscpd --reporters ai --min-lines 10 src/",
+    "api-test": "npm run api-test:ollama && npm run api-test:simulator",
+    "api-test:ollama": "npm run pm2:ai-ollama && cd bruno && bru run platform simulators users roles F02-request-registration F03-update-registration F04-create-battle F05-battle-lifecycle aura-rolls evaluation metrics scoring-rules skills purchases F16-use-skill auth-failures cna-failures payments-failures -r --env local",
+    "api-test:simulator": "npm run pm2:ai-simulator && (npm run bruno:simulator && npm run pm2:ai-ollama || (npm run pm2:ai-ollama && exit 1))",
+    "bruno:simulator": "cd bruno && bru run ai-failures moderation scoring F11-aura-moments F08-rule-versions F12-battle-query F18-dispute-event F16-second-chance F19-farmer-history --env local",
+    "k6": "docker compose --profile load run --rm k6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.5",
+    "@types/supertest": "^7.2.1",
+    "@usebruno/cli": "^4.3.0",
+    "dependency-cruiser": "^17.4.3",
+    "eslint": "^10.14.0",
+    "eslint-plugin-check-file": "^3.3.2",
+    "jest": "^30.5.2",
+    "jscpd": "^5.4.3",
+    "sequelize-cli": "^6.6.5",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2"
+  },
+  "dependencies": {
+    "bullmq": "^6.7.6",
+    "express": "^5.3.0",
+    "ioredis": "^6.0.0",
+    "jose": "^6.2.17",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pm2": "^7.1.2",
+    "prom-client": "^15.1.3",
+    "sequelize": "^6.37.8",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "sequelize": {
+      "uuid": "^11.1.1"
+    }
+  }
+}

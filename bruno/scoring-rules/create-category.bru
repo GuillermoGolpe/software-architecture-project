@@ -1,0 +1,36 @@
+meta {
+  name: Create a category
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "{{categoryName}}",
+    "description": "canto, instrumentos y bandas"
+  }
+}
+
+script:pre-request {
+  bru.setVar('categoryName', `Musical ${Date.now()}`)
+}
+
+script:post-response {
+  bru.setVar('categoryId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isString
+  res.body.name: eq {{categoryName}}
+}

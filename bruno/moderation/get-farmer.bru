@@ -1,0 +1,24 @@
+meta {
+  name: Get the demo farmer
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/users/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  bru.setVar("farmerId", res.body.id)
+}
+
+assert {
+  res.status: eq 200
+  res.body.roles: contains FARMER
+}

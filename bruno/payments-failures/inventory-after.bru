@@ -1,0 +1,26 @@
+meta {
+  name: The retried purchase delivered one unit
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{paymentsFailuresToken}}
+}
+
+tests {
+  test("the retries delivered one unit", function () {
+    const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+    expect(item.available).to.equal(bru.getVar('paymentsFailuresBefore') + 1)
+  })
+}
+
+assert {
+  res.status: eq 200
+}

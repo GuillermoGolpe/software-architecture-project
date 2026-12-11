@@ -1,0 +1,20 @@
+meta {
+  name: A Farmer cannot start a battle
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/battles/{{battleId}}/start
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{firstFighterToken}}
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq FORBIDDEN
+}

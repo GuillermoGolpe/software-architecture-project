@@ -1,0 +1,19 @@
+meta {
+  name: Deliver each notice twice
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/delivery
+  body: json
+  auth: none
+}
+
+body:json {
+  { "delivery": "duplicate" }
+}
+
+assert {
+  res.status: eq 200
+}

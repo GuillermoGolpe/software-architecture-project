@@ -1,0 +1,29 @@
+meta {
+  name: The history goes on with the next page
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/farmers/{{historyFarmerId}}/history?limit=1&before={{historyNext}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.changes: length 1
+}
+
+tests {
+  test("it is the change right before the one of the first page", function () {
+    const first = bru.getVar('historyFirstChange')
+    const change = res.body.changes[0].change
+    expect(change.id).to.not.equal(first.id)
+    expect(change.createdAt <= first.createdAt).to.equal(true)
+  })
+}

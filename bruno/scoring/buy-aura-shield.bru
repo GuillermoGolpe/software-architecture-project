@@ -1,0 +1,33 @@
+meta {
+  name: The farmer buys an Aura Shield to arm on a loss
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{auraShieldKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{auraShieldId}}" }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('auraShieldKey', uuidv4())
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq APPROVED
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Start it inside its window
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/battles/{{closingBattleId}}/start
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IN_PROGRESS
+}

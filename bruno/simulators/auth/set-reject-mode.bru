@@ -1,0 +1,23 @@
+meta {
+  name: Set reject mode
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{authSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "reject",
+    "delayMs": 0
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq reject
+}

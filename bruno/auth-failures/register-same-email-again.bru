@@ -1,0 +1,24 @@
+meta {
+  name: The retried registration left the email taken
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{authFailuresEmail}}",
+    "password": "demo-password",
+    "passwordConfirmation": "demo-password"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq EMAIL_ALREADY_REGISTERED
+}

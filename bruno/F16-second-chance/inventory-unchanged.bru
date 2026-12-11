@@ -1,0 +1,26 @@
+meta {
+  name: The refused Second Chance spent nothing
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("the farmer still has the other unit", function () {
+    const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('secondChanceId'))
+    expect(item.available).to.equal(bru.getVar('secondChanceAvailable') - 1)
+  })
+}
+
+assert {
+  res.status: eq 200
+}

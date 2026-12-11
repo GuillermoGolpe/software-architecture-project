@@ -1,0 +1,27 @@
+meta {
+  name: Request while the CNA is down
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/farmers/registration-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "fullName": "Ana Pérez",
+    "specialties": ["aura de fuego", "farmeo nocturno"]
+  }
+}
+
+assert {
+  res.status: eq 503
+  res.body.error.code: eq CNA_SERVICE_UNAVAILABLE
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Classify with a wrong magnitude
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{missingRollId}}/classification
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "category": "Deportiva",
+    "impact": "positive",
+    "magnitude": "huge"
+  }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('missingRollId', uuidv4())
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_CLASSIFICATION
+}

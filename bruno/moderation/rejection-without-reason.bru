@@ -1,0 +1,26 @@
+meta {
+  name: Reject without a reason
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{missingRollId}}/rejection
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "reason": "  "
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_REJECTION
+}

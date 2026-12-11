@@ -1,0 +1,30 @@
+meta {
+  name: The second Farmer requests the licence
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/farmers/registration-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{secondFighterToken}}
+}
+
+body:json {
+  {
+    "fullName": "Bruno Gómez",
+    "specialties": ["aura de fuego"]
+  }
+}
+
+script:post-response {
+  bru.setVar("secondFighterRequestId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+}

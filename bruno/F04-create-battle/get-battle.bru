@@ -1,0 +1,21 @@
+meta {
+  name: Any user sees the battle
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{baseUrl}}/battles/{{battleId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{firstFighterToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq CREATED
+  res.body.modality: eq uno contra uno
+}

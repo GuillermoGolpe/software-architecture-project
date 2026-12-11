@@ -1,0 +1,21 @@
+meta {
+  name: The CNA suspends the first Farmer mid-battle
+  type: http
+  seq: 14
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{firstFighterRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "SUSPENDED"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

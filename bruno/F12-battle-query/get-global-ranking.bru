@@ -1,0 +1,45 @@
+meta {
+  name: The global ranking
+  type: http
+  seq: 6
+}
+
+docs {
+  The sum of the battles of each Farmer, numbered like the ranking of a
+  battle: the tied ones share the place (F12, ADR-0014).
+}
+
+get {
+  url: {{baseUrl}}/farmers/ranking
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+  res.body[0].position: eq 1
+}
+
+tests {
+  test("the positions follow the scores", function () {
+    res.body.forEach((row) => {
+      const ahead = res.body.filter((other) => other.score > row.score)
+      expect(row.position).to.equal(ahead.length + 1)
+    })
+  })
+
+  test("every Farmer of the battle ranking is in it", function () {
+    // Saved by the ranking of the battle, which runs first.
+    const battleRanking = bru.getVar('battleRanking')
+    expect(battleRanking).to.be.an('array')
+    const ids = res.body.map((row) => row.farmerId)
+    battleRanking.forEach((row) => {
+      expect(ids).to.include(row.farmerId)
+    })
+  })
+}

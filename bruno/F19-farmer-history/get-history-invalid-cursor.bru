@@ -1,0 +1,20 @@
+meta {
+  name: The history rejects a wrong cursor
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/farmers/{{historyFarmerId}}/history?before=nope
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_CURSOR
+}

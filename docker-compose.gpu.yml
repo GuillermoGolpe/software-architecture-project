@@ -1,0 +1,14 @@
+# Gives the NVIDIA graphics card to Ollama, which then uses it instead of the
+# CPU (features/stage-4-ai-capacity.md). Optional: only for a machine with
+# such a card, activated in .env with COMPOSE_FILE (see .env.example). Docker
+# Desktop on Windows passes the card through without installing anything
+# else.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

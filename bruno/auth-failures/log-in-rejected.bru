@@ -1,0 +1,23 @@
+meta {
+  name: Log in while the service rejects
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{farmerEmail}}",
+    "password": "{{farmerPassword}}"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body.error.code: eq INVALID_CREDENTIALS
+}

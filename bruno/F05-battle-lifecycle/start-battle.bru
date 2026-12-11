@@ -1,0 +1,20 @@
+meta {
+  name: Start the battle
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/battles/{{battleId}}/start
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IN_PROGRESS
+}

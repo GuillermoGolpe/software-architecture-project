@@ -1,0 +1,23 @@
+meta {
+  name: The AI answers with low confidence
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{aiSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "low-confidence",
+    "delayMs": 0
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq low-confidence
+}

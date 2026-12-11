@@ -1,0 +1,41 @@
+meta {
+  name: The purchases checker asks the gateway and approves it
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/purchases/{{checkerPurchaseId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+docs {
+  The checker asks for the purchases pending longer than
+  PURCHASES_CHECK_AFTER_MS, every PURCHASES_CHECK_INTERVAL_MS. Its call to
+  the gateway shows in npx pm2 logs purchases-checker.
+}
+
+script:pre-request {
+  const base = bru.getEnvVar('baseUrl')
+  const headers = { Authorization: `Bearer ${bru.getVar('farmerToken')}` }
+  const url = `${base}/purchases/${bru.getVar('checkerPurchaseId')}`
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const response = await bru.sendRequest({ method: 'GET', url, headers })
+    if (response.data.status !== 'PENDING') {
+      return
+    }
+    await bru.sleep(1000)
+  }
+  throw new Error('The purchase is still pending after 60 s: are the short '
+    + 'times of the folder docs in .env, and the checker restarted?')
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq APPROVED
+}

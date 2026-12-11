@@ -1,0 +1,22 @@
+meta {
+  name: The CNA rejects the new request
+  type: http
+  seq: 22
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{rejectedRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "REJECTED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq REJECTED
+}

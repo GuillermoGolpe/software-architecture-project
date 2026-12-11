@@ -1,0 +1,22 @@
+meta {
+  name: Set the CNA down
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "down",
+    "delayMs": 0
+  }
+}
+
+assert {
+  res.status: eq 200
+}

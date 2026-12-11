@@ -1,0 +1,37 @@
+meta {
+  name: Arm a Skill the farmer does not have
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{missingSkillKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Climbed the school flagpole",
+    "skillId": "{{missingSkillId}}"
+  }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('missingSkillKey', uuidv4())
+  bru.setVar('missingSkillId', uuidv4())
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq SKILL_NOT_AVAILABLE
+}

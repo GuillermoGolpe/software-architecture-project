@@ -1,0 +1,25 @@
+meta {
+  name: The late lifting is discarded
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/farmers/registration-requests/current
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  // The CNA notice arrives by webhook right after its decision.
+  await bru.sleep(500)
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq REVOKED
+}

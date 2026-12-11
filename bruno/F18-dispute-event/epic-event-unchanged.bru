@@ -1,0 +1,22 @@
+meta {
+  name: The annulled event is still there, unchanged
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{epicRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{epicEventId}}
+  res.body.result: eq 2000
+  res.body.invalidatedAt: isNull
+}

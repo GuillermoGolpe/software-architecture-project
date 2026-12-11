@@ -1,0 +1,24 @@
+meta {
+  name: Register a repeated email
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{userEmail}}",
+    "password": "demo-password",
+    "passwordConfirmation": "demo-password"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq EMAIL_ALREADY_REGISTERED
+}

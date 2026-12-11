@@ -1,0 +1,28 @@
+meta {
+  name: Register while the service rejects
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{authFailuresEmail}}",
+    "password": "demo-password",
+    "passwordConfirmation": "demo-password"
+  }
+}
+
+script:pre-request {
+  bru.setVar('authFailuresEmail', `auth-failures-${Date.now()}@test.demo`)
+}
+
+assert {
+  res.status: eq 502
+  res.body.error.code: eq AUTH_SERVICE_REJECTED
+}

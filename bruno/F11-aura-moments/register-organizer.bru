@@ -1,0 +1,33 @@
+meta {
+  name: Register an organizer
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{organizerEmail}}",
+    "password": "demo-password",
+    "passwordConfirmation": "demo-password"
+  }
+}
+
+script:pre-request {
+  // A new user on every run, who takes part in no battle, so the
+  // collection can run again on the same database.
+  bru.setVar("organizerEmail", `organizer+${Date.now()}@example.com`)
+}
+
+script:post-response {
+  bru.setVar("organizerId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+}

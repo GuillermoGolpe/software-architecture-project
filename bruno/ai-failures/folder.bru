@@ -1,0 +1,23 @@
+meta {
+  name: AI failures
+  seq: 20
+}
+
+docs {
+  Runs with the evaluation worker on the AI simulator: npm run
+  pm2:ai-simulator before, and npm run pm2:ai-ollama after (npm run api-test
+  does both; after a run cut with Ctrl+C, npm run pm2:ai-ollama puts it
+  back). Each roll goes through the worker with the simulator in one mode,
+  and the requests show what happens to it (F7, R3, R8). Low confidence is
+  shown in the next folder, moderation, where those rolls end up.
+
+  Redis and the worker down are shown live in the video, because Bruno does
+  not stop containers or processes:
+
+  1. docker compose stop redis, and register a roll: the API answers 201,
+     the roll is PENDING and its notice waits in the outbox.
+  2. docker compose start redis: the relay sends the notice and the roll is
+     evaluated.
+  3. npx pm2 stop evaluation-worker, and register a roll: it stays PENDING.
+  4. npx pm2 start evaluation-worker: the worker takes it and evaluates it.
+}

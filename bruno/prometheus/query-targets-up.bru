@@ -1,0 +1,16 @@
+meta {
+  name: Prometheus reaches the five processes
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{prometheusUrl}}/api/v1/query?query=sum(up)
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.result[0].value[1]: eq "5"
+}

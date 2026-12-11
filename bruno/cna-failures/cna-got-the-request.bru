@@ -1,0 +1,16 @@
+meta {
+  name: The CNA has the retried request
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{cnaFailuresRequestId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{cnaFailuresRequestId}}
+}

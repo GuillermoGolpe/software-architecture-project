@@ -1,0 +1,26 @@
+meta {
+  name: The moderator sees the pending dispute
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/disputes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+tests {
+  test("the dispute of the rival is pending", function () {
+    expect(res.body.map((dispute) => dispute.id)).to.include(bru.getVar('epicDisputeId'))
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

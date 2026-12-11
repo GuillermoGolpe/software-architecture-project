@@ -1,0 +1,28 @@
+meta {
+  name: Its event has no Skill: the Anti-Cringe only limits Cringe (F16)
+  type: http
+  seq: 39
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{uncappedRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  const { waitForEvent } = require('./lib/wait-for-event')
+  await waitForEvent(bru, bru.getVar('uncappedRollId')
+    , bru.getVar('farmerToken'), 30, 1000)
+}
+
+assert {
+  res.status: eq 200
+  res.body.category: eq Deportiva
+  res.body.baseValue: eq 0
+  res.body.appliedSkill: isNull
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Create a scoring rule
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "category": "{{categoryName}}",
+    "impact": "positive",
+    "magnitude": "high",
+    "value": 300
+  }
+}
+
+script:post-response {
+  bru.setVar('ruleId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isString
+  res.body.value: eq 300
+  res.body.inForce: eq true
+}

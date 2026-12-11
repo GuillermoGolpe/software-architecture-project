@@ -1,0 +1,25 @@
+meta {
+  name: Submit a request without specialties
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{cnaSimulatorUrl}}/registration-requests
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": "no-specialties",
+    "fullName": "Ana Pérez",
+    "specialties": [],
+    "callbackUrl": "{{baseUrl}}/cna/notifications"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_REGISTRATION_REQUEST
+}

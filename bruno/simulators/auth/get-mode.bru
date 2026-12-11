@@ -1,0 +1,17 @@
+meta {
+  name: Get the current mode
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{authSimulatorUrl}}/control/mode
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq reject
+  res.body.delayMs: eq 0
+}

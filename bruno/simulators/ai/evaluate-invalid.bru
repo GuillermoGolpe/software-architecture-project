@@ -1,0 +1,23 @@
+meta {
+  name: Evaluate without categories
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{aiSimulatorUrl}}/evaluations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "text": "Won the duel without taking damage",
+    "categories": []
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_EVALUATION_REQUEST
+}

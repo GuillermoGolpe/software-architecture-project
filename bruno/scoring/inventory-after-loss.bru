@@ -1,0 +1,27 @@
+meta {
+  name: The Double Aura armed on the loss is back (F16)
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("the unit was not spent and is no longer reserved", function () {
+    const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+    expect(item.available).to.equal(bru.getVar('lossDoubleAuraAvailable'))
+    expect(item.reserved).to.equal(bru.getVar('lossDoubleAuraReserved'))
+  })
+}
+
+assert {
+  res.status: eq 200
+}

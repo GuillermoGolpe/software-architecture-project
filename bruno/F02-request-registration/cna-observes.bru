@@ -1,0 +1,22 @@
+meta {
+  name: The CNA observes the request
+  type: http
+  seq: 19
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{observedRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "OBSERVED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq OBSERVED
+}

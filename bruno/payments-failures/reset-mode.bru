@@ -1,0 +1,19 @@
+meta {
+  name: Set the gateway back in success mode
+  type: http
+  seq: 15
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "success", "delayMs": 0 }
+}
+
+assert {
+  res.status: eq 200
+}

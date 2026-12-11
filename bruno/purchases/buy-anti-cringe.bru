@@ -1,0 +1,38 @@
+meta {
+  name: Buy Anti-Cringe, a Skill that is never spent
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{antiCringeKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{antiCringeId}}" }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('antiCringeKey', uuidv4())
+}
+
+tests {
+  test("the first time it is bought, later it is already owned", function () {
+    expect([201, 409]).to.include(res.status)
+  })
+}
+
+assert {
+  res.status: isNumber
+}

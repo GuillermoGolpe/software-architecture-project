@@ -1,0 +1,23 @@
+meta {
+  name: Who A is
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/users/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  bru.setVar('momentsFarmerId', res.body.id)
+}
+
+assert {
+  res.status: eq 200
+}

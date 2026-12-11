@@ -1,0 +1,33 @@
+meta {
+  name: Buy a Double Aura that the gateway rejects
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{rejectedKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{doubleAuraId}}" }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('rejectedKey', uuidv4())
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq REJECTED
+}

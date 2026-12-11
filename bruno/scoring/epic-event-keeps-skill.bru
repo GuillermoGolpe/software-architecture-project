@@ -1,0 +1,27 @@
+meta {
+  name: The event already made keeps the Skill as it was (F13)
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{epicRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+docs {
+  The event keeps the snapshot of the Skill it applied (ADR-0011): changing
+  the Skill afterwards does not change its result.
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{epicEventId}}
+  res.body.appliedSkill.effectValue: eq 2
+  res.body.result: eq 2000
+}

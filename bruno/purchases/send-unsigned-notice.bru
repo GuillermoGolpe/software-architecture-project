@@ -1,0 +1,24 @@
+meta {
+  name: Send a payment notice that the gateway did not sign
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/payments/notifications
+  body: text
+  auth: none
+}
+
+headers {
+  content-type: application/jwt
+}
+
+body:text {
+  not-a-signed-notice
+}
+
+assert {
+  res.status: eq 401
+  res.body.error.code: eq INVALID_NOTICE_SIGNATURE
+}

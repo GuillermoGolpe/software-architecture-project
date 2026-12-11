@@ -1,0 +1,54 @@
+meta {
+  name: The history keeps the whole evaluation of the AI (F7, F19)
+  type: http
+  seq: 43
+}
+
+get {
+  url: {{baseUrl}}/farmers/{{epicFarmerId}}/history?limit=10
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  const { waitForEvent } = require('./lib/wait-for-event')
+  await waitForEvent(bru, bru.getVar('aiRollId')
+    , bru.getVar('farmerToken'), 30, 1000)
+}
+
+docs {
+  The AI simulator answers in success mode, so the roll is evaluated by the
+  AI, not by a Moderator. The evaluation keeps the category, the impact, the
+  magnitude, the confidence and the suggested score (F7), and the base value
+  of the event comes from the rule of the battle that matches, or 0 when
+  none does, never from the suggested score.
+}
+
+tests {
+  const row = res.body.changes.find((change) => change.roll.id === bru.getVar('aiRollId'))
+  test("the roll is in the history, evaluated by the AI", function () {
+    expect(row, 'the roll is in the history').to.exist
+    expect(row.evaluation.by).to.equal('ai')
+  })
+  test("the evaluation is structured", function () {
+    expect(row.evaluation.category).to.be.a('string')
+    expect(row.evaluation.impact).to.be.oneOf(['positive', 'negative'])
+    expect(row.evaluation.magnitude).to.be.oneOf(['minor', 'medium', 'high', 'epic'])
+    expect(row.evaluation.confidence).to.be.a('number')
+    expect(row.evaluation.suggestedScore).to.be.a('number')
+  })
+  test("the base value comes from the rule, not from the suggested score", function () {
+    const ruleValue = row.appliedRule === null ? 0 : row.appliedRule.value
+    expect(row.event.baseValue).to.equal(ruleValue)
+    expect(row.event.baseValue).to.not.equal(row.evaluation.suggestedScore)
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body.changes: isArray
+}

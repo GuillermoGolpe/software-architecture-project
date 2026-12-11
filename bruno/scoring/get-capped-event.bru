@@ -1,0 +1,30 @@
+meta {
+  name: Its event lost only 100: the Anti-Cringe applied (F16)
+  type: http
+  seq: 36
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{cappedRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  const { waitForEvent } = require('./lib/wait-for-event')
+  await waitForEvent(bru, bru.getVar('cappedRollId')
+    , bru.getVar('farmerToken'), 30, 1000)
+}
+
+assert {
+  res.status: eq 200
+  res.body.baseValue: eq -200
+  res.body.result: eq -100
+  res.body.appliedSkill.skillId: eq {{antiCringeId}}
+  res.body.appliedSkill.effect: eq CAP
+  res.body.appliedSkill.effectValue: eq 100
+}

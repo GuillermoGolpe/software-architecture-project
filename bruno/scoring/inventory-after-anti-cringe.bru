@@ -1,0 +1,27 @@
+meta {
+  name: The Anti-Cringe was not spent, and no roll keeps it reserved
+  type: http
+  seq: 40
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("the Anti-Cringe is still available and no longer reserved", function () {
+    const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('antiCringeId'))
+    expect(item.available).to.equal(bru.getVar('antiCringeAvailable'))
+    expect(item.reserved).to.equal(bru.getVar('antiCringeReserved'))
+  })
+}
+
+assert {
+  res.status: eq 200
+}

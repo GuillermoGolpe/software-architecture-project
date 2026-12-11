@@ -1,0 +1,17 @@
+meta {
+  name: The scoring worker exposes its metrics
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{scoringMetricsUrl}}/metrics
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains auramax_aura_events_total
+  res.body: contains auramax_aura_event_seconds_bucket
+}

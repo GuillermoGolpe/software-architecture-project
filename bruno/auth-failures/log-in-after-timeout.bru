@@ -1,0 +1,23 @@
+meta {
+  name: Log in with the long delay: it gives up
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{farmerEmail}}",
+    "password": "{{farmerPassword}}"
+  }
+}
+
+assert {
+  res.status: eq 503
+  res.body.error.code: eq AUTH_SERVICE_UNAVAILABLE
+}

@@ -1,0 +1,23 @@
+meta {
+  name: The AI goes down
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{aiSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "down",
+    "delayMs": 0
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq down
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Buy while the gateway is down
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{downKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{doubleAuraId}}" }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('downKey', uuidv4())
+}
+
+assert {
+  res.status: eq 202
+  res.body.status: eq PENDING
+}

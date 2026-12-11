@@ -1,0 +1,26 @@
+meta {
+  name: The request is observed, without the Farmer role
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/farmers/registration-requests/current
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{secondFarmerToken}}
+}
+
+script:pre-request {
+  // The CNA notice arrives by webhook right after its decision.
+  await bru.sleep(500)
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq OBSERVED
+  res.body.nationalFarmerNumber: isNull
+}

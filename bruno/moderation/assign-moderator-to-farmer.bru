@@ -1,0 +1,24 @@
+meta {
+  name: Make the demo farmer a moderator too
+  type: http
+  seq: 19
+}
+
+put {
+  url: {{baseUrl}}/users/{{farmerId}}/roles/MODERATOR
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+docs {
+  Roles combine (ADR-0004). Assigning it again on a second run answers the
+  same.
+}
+
+assert {
+  res.status: eq 204
+}

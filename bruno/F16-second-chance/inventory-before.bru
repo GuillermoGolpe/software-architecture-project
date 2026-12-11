@@ -1,0 +1,25 @@
+meta {
+  name: The inventory of the farmer before the Second Chance
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('secondChanceId'))
+  bru.setVar('secondChanceAvailable', item.available)
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

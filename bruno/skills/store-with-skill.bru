@@ -1,0 +1,26 @@
+meta {
+  name: See the Skill in the store
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/skills
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("the store has the new Skill", function () {
+    expect(res.body.map((skill) => skill.id)).to.include(bru.getVar("skillId"))
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

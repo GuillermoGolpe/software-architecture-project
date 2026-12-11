@@ -1,0 +1,33 @@
+meta {
+  name: See the inventory before arming them
+  type: http
+  seq: 29
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  function unitsOf (skillId) {
+    const item = res.body.find((skill) => skill.skillId === skillId)
+    return item ? { available: item.available, reserved: item.reserved }
+      : { available: 0, reserved: 0 }
+  }
+  const shield = unitsOf(bru.getEnvVar('auraShieldId'))
+  const antiCringe = unitsOf(bru.getEnvVar('antiCringeId'))
+  bru.setVar('auraShieldAvailable', shield.available)
+  bru.setVar('auraShieldReserved', shield.reserved)
+  bru.setVar('antiCringeAvailable', antiCringe.available)
+  bru.setVar('antiCringeReserved', antiCringe.reserved)
+}
+
+assert {
+  res.status: eq 200
+}

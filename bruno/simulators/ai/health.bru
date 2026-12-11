@@ -1,0 +1,15 @@
+meta {
+  name: AI simulator health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{aiSimulatorUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

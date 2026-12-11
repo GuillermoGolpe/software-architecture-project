@@ -1,0 +1,23 @@
+meta {
+  name: Set delay mode
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{aiSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "delay",
+    "delayMs": 1000
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq delay
+}

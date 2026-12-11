@@ -1,0 +1,35 @@
+meta {
+  name: A Farmer cannot create a battle
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/battles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{firstFighterToken}}
+}
+
+body:json {
+  {
+    "modality": "uno contra uno",
+    "startsAt": "{{battleStartsAt}}",
+    "durationMinutes": 60,
+    "participantIds": ["{{firstFighterId}}", "{{secondFighterId}}"],
+    "ruleIds": ["{{battleRuleId}}"]
+  }
+}
+
+script:pre-request {
+  // Started a minute ago, so the Organizer can start it right away.
+  bru.setVar("battleStartsAt", new Date(Date.now() - 60000).toISOString())
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq FORBIDDEN
+}

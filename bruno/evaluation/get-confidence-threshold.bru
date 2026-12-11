@@ -1,0 +1,24 @@
+meta {
+  name: Get the confidence minimum
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/evaluation/confidence-threshold
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+script:post-response {
+  bru.setVar("previousThreshold", res.body.confidenceThreshold)
+}
+
+assert {
+  res.status: eq 200
+  res.body.confidenceThreshold: isNumber
+}

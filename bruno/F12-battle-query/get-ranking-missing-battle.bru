@@ -1,0 +1,20 @@
+meta {
+  name: A battle that does not exist has no ranking
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/battles/00000000-0000-4000-8000-000000000000/ranking
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 404
+  res.body.error.code: eq BATTLE_NOT_FOUND
+}

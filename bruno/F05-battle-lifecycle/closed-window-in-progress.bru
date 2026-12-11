@@ -1,0 +1,20 @@
+meta {
+  name: The battle is still in progress until the Organizer finishes it
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/battles/{{closingBattleId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{firstFighterToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IN_PROGRESS
+}

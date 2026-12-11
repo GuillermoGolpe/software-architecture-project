@@ -1,0 +1,43 @@
+meta {
+  name: Create a Skill
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/skills
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "{{skillName}}",
+    "description": "Duplica el siguiente evento positivo",
+    "price": 500,
+    "validFrom": "2026-01-01T00:00:00.000Z",
+    "effect": "MULTIPLY",
+    "effectValue": 2,
+    "conditions": { "impact": "positive" },
+    "consumable": true
+  }
+}
+
+script:pre-request {
+  bru.setVar('skillName', `Double Aura ${Date.now()}`)
+}
+
+script:post-response {
+  bru.setVar('skillId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isString
+  res.body.enabled: eq true
+  res.body.conditions.impact: eq positive
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Change the confidence minimum
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/evaluation/confidence-threshold
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "confidenceThreshold": 0.8
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.confidenceThreshold: eq 0.8
+}

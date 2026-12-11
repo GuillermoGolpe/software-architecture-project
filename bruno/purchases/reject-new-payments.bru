@@ -1,0 +1,19 @@
+meta {
+  name: New payments are rejected
+  type: http
+  seq: 16
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/outcome
+  body: json
+  auth: none
+}
+
+body:json {
+  { "outcome": "reject" }
+}
+
+assert {
+  res.status: eq 200
+}

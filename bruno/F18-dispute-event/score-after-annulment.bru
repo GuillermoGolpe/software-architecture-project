@@ -1,0 +1,26 @@
+meta {
+  name: The 2000 of the event are taken back
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/ranking
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("the score is 2000 less, and the event is not changed", function () {
+    const farmer = res.body.find((score) => score.farmerId === bru.getVar('epicFarmerId'))
+    expect(farmer.score).to.equal(bru.getVar('farmerScoreBefore') - 2000)
+  })
+}
+
+assert {
+  res.status: eq 200
+}

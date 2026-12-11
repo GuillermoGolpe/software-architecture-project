@@ -1,0 +1,41 @@
+meta {
+  name: A gains 1000: the lead and a record
+  type: http
+  seq: 17
+}
+
+docs {
+  A is the only one with a score: a new leader, and a record of the battle.
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{momentRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  const { classifiedRoll } = require('./lib/classified-roll')
+  bru.setVar('momentRollId', await classifiedRoll(bru, {
+    battleId: bru.getVar('momentsBattleId')
+    , token: bru.getVar('farmerToken')
+    , moderatorToken: bru.getVar('moderatorToken')
+    , description: 'Gané el torneo de ajedrez online'
+    , classification: { category: 'Gaming', impact: 'positive'
+      , magnitude: 'epic' }
+  }))
+}
+
+script:post-response {
+  bru.setVar('momentsLeadRollId', bru.getVar('momentRollId'))
+}
+
+assert {
+  res.status: eq 200
+  res.body.result: eq 1000
+  res.body.scoreAfter: eq 1000
+}

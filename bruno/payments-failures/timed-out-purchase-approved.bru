@@ -1,0 +1,20 @@
+meta {
+  name: The gateway approved it anyway
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/purchases/{{timedOutPurchaseId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{paymentsFailuresToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq APPROVED
+}

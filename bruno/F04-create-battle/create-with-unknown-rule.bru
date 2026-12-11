@@ -1,0 +1,30 @@
+meta {
+  name: Create with a rule outside the catalog
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/battles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+body:json {
+  {
+    "modality": "uno contra uno",
+    "startsAt": "{{battleStartsAt}}",
+    "durationMinutes": 60,
+    "participantIds": ["{{firstFighterId}}", "{{secondFighterId}}"],
+    "ruleIds": ["made-up-rule"]
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq UNKNOWN_RULES
+}

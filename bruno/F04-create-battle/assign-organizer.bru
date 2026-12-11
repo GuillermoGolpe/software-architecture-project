@@ -1,0 +1,19 @@
+meta {
+  name: The Admin makes them Organizer
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/users/{{organizerId}}/roles/ORGANIZER
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 204
+}

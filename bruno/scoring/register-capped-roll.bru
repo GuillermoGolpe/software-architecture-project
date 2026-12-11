@@ -1,0 +1,40 @@
+meta {
+  name: Register a roll with the Anti-Cringe armed
+  type: http
+  seq: 34
+}
+
+post {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{cappedRollKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Canté el himno con la letra equivocada en el acto",
+    "skillId": "{{antiCringeId}}"
+  }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('cappedRollKey', uuidv4())
+}
+
+script:post-response {
+  bru.setVar('cappedRollId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq PENDING
+}

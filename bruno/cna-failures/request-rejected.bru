@@ -1,0 +1,27 @@
+meta {
+  name: Ask while the CNA rejects
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/farmers/registration-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{cnaFailuresToken}}
+}
+
+body:json {
+  {
+    "fullName": "Ana Pérez",
+    "specialties": ["aura de fuego"]
+  }
+}
+
+assert {
+  res.status: eq 502
+  res.body.error.code: eq CNA_REJECTED
+}

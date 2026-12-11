@@ -1,0 +1,23 @@
+meta {
+  name: The AI simulator back to normal
+  type: http
+  seq: 23
+}
+
+put {
+  url: {{aiSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "success",
+    "delayMs": 0
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq success
+}

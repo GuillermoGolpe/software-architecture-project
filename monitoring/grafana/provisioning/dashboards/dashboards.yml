@@ -1,0 +1,9 @@
+apiVersion: 1
+
+# The dashboards of the repo, which the UI cannot change.
+providers:
+  - name: AURAMAX
+    type: file
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/dashboards

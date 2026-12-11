@@ -1,0 +1,39 @@
+meta {
+  name: Register a roll that the AI evaluates
+  type: http
+  seq: 42
+}
+
+post {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{aiRollKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Gané el torneo de ajedrez del barrio sin perder una partida"
+  }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('aiRollKey', uuidv4())
+}
+
+script:post-response {
+  bru.setVar('aiRollId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq PENDING
+}

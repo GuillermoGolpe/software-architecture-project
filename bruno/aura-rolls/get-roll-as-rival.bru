@@ -1,0 +1,26 @@
+meta {
+  name: The rival sees the roll too
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{rollId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{rivalToken}}
+}
+
+docs {
+  Anyone logged in sees any roll, as in the history of F19, so a rival can
+  read the roll it disputes (F18).
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{rollId}}
+  res.body.description: isString
+}

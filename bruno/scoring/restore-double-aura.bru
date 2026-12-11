@@ -1,0 +1,30 @@
+meta {
+  name: The Double Aura doubles again, for the next runs
+  type: http
+  seq: 20
+}
+
+patch {
+  url: {{baseUrl}}/skills/{{doubleAuraId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "effectValue": 2
+  }
+}
+
+docs {
+  moderation and scoring buy a Double Aura and assert that it doubles.
+}
+
+assert {
+  res.status: eq 200
+  res.body.effectValue: eq 2
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Make it a moderator
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{baseUrl}}/users/{{moderatorId}}/roles/MODERATOR
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 204
+}

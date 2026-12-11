@@ -1,0 +1,25 @@
+meta {
+  name: Submit while the CNA rejects
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{cnaSimulatorUrl}}/registration-requests
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": "{{cnaRequestId}}",
+    "fullName": "Ana Pérez",
+    "specialties": ["aura de fuego", "farmeo nocturno"],
+    "callbackUrl": "{{baseUrl}}/cna/notifications"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body.error.code: eq CNA_REJECTED
+}

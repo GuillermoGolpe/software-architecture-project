@@ -1,0 +1,22 @@
+meta {
+  name: Deliver notices out of order
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/delivery
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "delivery": "out-of-order"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.delivery: eq out-of-order
+}

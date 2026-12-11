@@ -1,0 +1,30 @@
+meta {
+  name: The moderator confirms the event in 0
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/disputes/{{unruledDisputeId}}/resolution
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "decision": "CONFIRMED"
+  }
+}
+
+docs {
+  Confirming keeps the event: the score does not move (ADR-0015, point 2).
+}
+
+assert {
+  res.status: eq 201
+  res.body.decision: eq CONFIRMED
+}

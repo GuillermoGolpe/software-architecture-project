@@ -1,0 +1,24 @@
+# The /metrics of each process (ADR-0009). Each instance of a process in PM2
+# uses the base port of the process plus its number, so a new instance needs
+# its target here. The ports are the defaults of .env.example
+# (API_METRICS_PORT, WORKER_METRICS_PORT, RELAY_METRICS_PORT,
+# SCORING_METRICS_PORT and PURCHASES_METRICS_PORT).
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: api
+    static_configs:
+      - targets: ["127.0.0.1:9101"]
+  - job_name: evaluation-worker
+    static_configs:
+      - targets: ["127.0.0.1:9201"]
+  - job_name: outbox-relay
+    static_configs:
+      - targets: ["127.0.0.1:9301"]
+  - job_name: scoring-worker
+    static_configs:
+      - targets: ["127.0.0.1:9401"]
+  - job_name: purchases-checker
+    static_configs:
+      - targets: ["127.0.0.1:9501"]

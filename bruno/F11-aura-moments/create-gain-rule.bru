@@ -1,0 +1,32 @@
+meta {
+  name: Gaming, positive, epic = 1000
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "category": "Gaming",
+    "impact": "positive",
+    "magnitude": "epic",
+    "value": 1000
+  }
+}
+
+script:post-response {
+  bru.setVar("momentsGainRuleId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+}

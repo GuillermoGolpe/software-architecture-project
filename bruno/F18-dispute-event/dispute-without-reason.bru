@@ -1,0 +1,26 @@
+meta {
+  name: A dispute without a reason
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/disputes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{rivalToken}}
+}
+
+body:json {
+  {
+    "eventId": "{{epicEventId}}"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_DISPUTE
+}

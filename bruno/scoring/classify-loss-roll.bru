@@ -1,0 +1,33 @@
+meta {
+  name: Classify it as Deportiva, negative, medium
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{lossRollId}}/classification
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "category": "Deportiva",
+    "impact": "negative",
+    "magnitude": "medium"
+  }
+}
+
+script:pre-request {
+  const { waitForRolls } = require('./lib/wait-for-rolls')
+  await waitForRolls(bru, [bru.getVar('lossRollId')], bru.getVar('farmerToken')
+    , 30, 1000)
+}
+
+assert {
+  res.status: eq 201
+}

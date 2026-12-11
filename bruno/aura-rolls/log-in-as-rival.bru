@@ -1,0 +1,27 @@
+meta {
+  name: Log in as the rival, the other participant of the battle
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{rivalEmail}}",
+    "password": "{{rivalPassword}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("rivalToken", res.body.token)
+}
+
+assert {
+  res.status: eq 201
+  res.body.token: isString
+}

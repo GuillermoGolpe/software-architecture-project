@@ -1,0 +1,25 @@
+meta {
+  name: The request is suspended once
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/farmers/registration-requests/current
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  // The CNA notice arrives by webhook right after its decision.
+  await bru.sleep(500)
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq SUSPENDED
+}

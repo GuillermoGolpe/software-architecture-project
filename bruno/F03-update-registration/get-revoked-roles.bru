@@ -1,0 +1,20 @@
+meta {
+  name: The revoked user is not a Farmer
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/users/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.roles: notContains FARMER
+}

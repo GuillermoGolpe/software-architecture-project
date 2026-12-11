@@ -1,0 +1,20 @@
+meta {
+  name: The gateway approves it, but its notice is lost
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/payments/{{checkerPurchaseId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  { "status": "APPROVED" }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq APPROVED
+}

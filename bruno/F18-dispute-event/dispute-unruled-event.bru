@@ -1,0 +1,30 @@
+meta {
+  name: The farmer disputes their own event in 0
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/disputes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "eventId": "{{unruledEventId}}",
+    "reason": "Ayudar a cruzar la calle merece aura"
+  }
+}
+
+script:post-response {
+  bru.setVar('unruledDisputeId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+}

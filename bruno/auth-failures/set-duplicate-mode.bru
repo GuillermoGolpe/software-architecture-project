@@ -1,0 +1,19 @@
+meta {
+  name: Set the service to lose its first answer
+  type: http
+  seq: 12
+}
+
+put {
+  url: {{authSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "duplicate", "delayMs": 0 }
+}
+
+assert {
+  res.status: eq 200
+}

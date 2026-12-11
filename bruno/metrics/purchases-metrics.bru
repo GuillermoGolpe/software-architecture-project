@@ -1,0 +1,16 @@
+meta {
+  name: The purchases checker exposes its metrics
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{purchasesMetricsUrl}}/metrics
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains auramax_process_cpu_seconds_total
+}

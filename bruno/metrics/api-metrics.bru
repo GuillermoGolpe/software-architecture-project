@@ -1,0 +1,19 @@
+meta {
+  name: The API exposes its metrics
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{apiMetricsUrl}}/metrics
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains auramax_rolls_registered_total
+  res.body: contains auramax_http_request_seconds_bucket
+  res.body: contains auramax_external_calls_total
+  res.body: contains auramax_process_cpu_seconds_total
+}

@@ -1,0 +1,37 @@
+meta {
+  name: A gains 1000: a comeback
+  type: http
+  seq: 20
+}
+
+docs {
+  A goes from -500 to 500: from negative to positive.
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{momentRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  const { classifiedRoll } = require('./lib/classified-roll')
+  bru.setVar('momentRollId', await classifiedRoll(bru, {
+    battleId: bru.getVar('momentsBattleId')
+    , token: bru.getVar('farmerToken')
+    , moderatorToken: bru.getVar('moderatorToken')
+    , description: 'Gané la revancha del ajedrez online'
+    , classification: { category: 'Gaming', impact: 'positive'
+      , magnitude: 'epic' }
+  }))
+}
+
+assert {
+  res.status: eq 200
+  res.body.result: eq 1000
+  res.body.scoreAfter: eq 500
+}

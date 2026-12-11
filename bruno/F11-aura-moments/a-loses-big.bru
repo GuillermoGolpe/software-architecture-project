@@ -1,0 +1,38 @@
+meta {
+  name: A loses 1500: an extraordinary loss, and B leads
+  type: http
+  seq: 19
+}
+
+docs {
+  As much as the most negative rule of the battle: an extraordinary loss.
+  B is left as the only leader.
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{momentRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  const { classifiedRoll } = require('./lib/classified-roll')
+  bru.setVar('momentRollId', await classifiedRoll(bru, {
+    battleId: bru.getVar('momentsBattleId')
+    , token: bru.getVar('farmerToken')
+    , moderatorToken: bru.getVar('moderatorToken')
+    , description: 'Me rendí en la final frente a todos'
+    , classification: { category: 'Gaming', impact: 'negative'
+      , magnitude: 'epic' }
+  }))
+}
+
+assert {
+  res.status: eq 200
+  res.body.result: eq -1500
+  res.body.scoreAfter: eq -500
+}

@@ -1,0 +1,19 @@
+meta {
+  name: The gateway delivers its notices again
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/delivery
+  body: json
+  auth: none
+}
+
+body:json {
+  { "delivery": "normal" }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,20 @@
+meta {
+  name: A limit out of range is rejected
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/changes?limit=51
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_LIMIT
+}

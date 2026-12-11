@@ -1,0 +1,29 @@
+meta {
+  name: Create a rule without being Admin
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "category": "{{categoryName}}",
+    "impact": "positive",
+    "magnitude": "minor",
+    "value": 50
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq FORBIDDEN
+}

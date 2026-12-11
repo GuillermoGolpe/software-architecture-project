@@ -1,0 +1,23 @@
+meta {
+  name: Who B is
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/users/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{rivalToken}}
+}
+
+script:post-response {
+  bru.setVar('momentsRivalId', res.body.id)
+}
+
+assert {
+  res.status: eq 200
+}

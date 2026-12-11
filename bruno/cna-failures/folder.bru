@@ -1,0 +1,14 @@
+meta {
+  name: CNA failures
+  seq: 18
+}
+
+docs {
+  Each mode of the CNA simulator when a user asks for a licence (F2, R3, R4,
+  R8). The backend keeps the request only when the CNA takes it, so after a
+  refused or unanswered request the backend keeps nothing and the user can
+  ask again. After the long delay the CNA may still take the first attempt
+  and keep a request the backend does not have; its notices are ignored. The
+  CNA down and its duplicated or out-of-order notices are shown in F02 and
+  F03.
+}

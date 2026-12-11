@@ -1,0 +1,26 @@
+meta {
+  name: Change the confidence minimum out of range
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/evaluation/confidence-threshold
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "confidenceThreshold": 1.5
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_CONFIDENCE_THRESHOLD
+}

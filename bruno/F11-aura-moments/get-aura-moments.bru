@@ -1,0 +1,43 @@
+meta {
+  name: The six Aura Moments of the battle
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/battles/{{momentsBattleId}}/aura-moments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("each roll triggered its moments, of the right farmer", function () {
+    const a = bru.getVar('momentsFarmerId')
+    const b = bru.getVar('momentsRivalId')
+    const shown = res.body.map((moment) =>
+      `${moment.sequence} ${moment.kind} ${moment.farmerId}`)
+    const expected = [
+      `1 leader_change ${a}`, `1 record ${a}`
+      , `2 tie ${b}`, `2 record ${b}`
+      , `3 extraordinary_loss ${a}`, `3 leader_change ${b}`
+      , `4 comeback ${a}`
+      , `5 record ${b}`
+      , `6 record ${b}`, `6 positive_streak ${b}`
+    ]
+    expect(shown).to.have.members(expected)
+  })
+
+  test("the six kinds of F11 are there", function () {
+    const kinds = new Set(res.body.map((moment) => moment.kind))
+    expect([...kinds]).to.have.members(['leader_change', 'tie'
+      , 'extraordinary_loss', 'comeback', 'record', 'positive_streak'])
+  })
+}

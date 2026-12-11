@@ -1,0 +1,32 @@
+meta {
+  name: List the rolls in review
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/moderation/rolls
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+docs {
+  Oldest first, with what the AI said last about each roll.
+}
+
+tests {
+  test("lists the two rolls sent to review", function () {
+    const ids = res.body.map((roll) => roll.id)
+    expect(ids).to.include(bru.getVar("classifiedRollId"))
+    expect(ids).to.include(bru.getVar("rejectedRollId"))
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

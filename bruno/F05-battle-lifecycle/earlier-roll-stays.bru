@@ -1,0 +1,25 @@
+meta {
+  name: The roll made while licensed is still there (F3)
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{earlierRollId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+docs {
+  The suspension stops new actions, not the ones made validly before.
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{earlierRollId}}
+  res.body.farmerId: eq {{firstFighterId}}
+}

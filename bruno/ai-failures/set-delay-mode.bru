@@ -1,0 +1,23 @@
+meta {
+  name: The AI answers 3 s late
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{aiSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "delay",
+    "delayMs": 3000
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq delay
+}

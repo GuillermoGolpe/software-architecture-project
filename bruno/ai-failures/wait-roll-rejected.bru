@@ -1,0 +1,33 @@
+meta {
+  name: The roll the AI rejects goes to review
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{refusedRollId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+docs {
+  A rejection is an invalid answer: it is tried again, and after
+  AI_MAX_INVALID_ANSWERS the roll goes to a moderator (ADR-0006). The
+  moderation folder rejects it at the end, so the rolls in review do not
+  pile up run after run.
+}
+
+script:pre-request {
+  const { waitForRolls } = require('./lib/wait-for-rolls')
+  await waitForRolls(bru, [bru.getVar('refusedRollId')]
+    , bru.getVar('farmerToken'), 30, 1000)
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IN_REVIEW
+}

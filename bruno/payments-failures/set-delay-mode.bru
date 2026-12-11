@@ -1,0 +1,19 @@
+meta {
+  name: Set a delay shorter than the timeout
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "delay", "delayMs": 1000 }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Evaluate with low confidence
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{aiSimulatorUrl}}/evaluations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "text": "Won the duel without taking damage",
+    "categories": [
+      { "name": "combat", "description": "Fights and duels" },
+      { "name": "style", "description": "Looks and attitude" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.confidence: eq 0.1
+}

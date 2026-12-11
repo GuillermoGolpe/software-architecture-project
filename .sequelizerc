@@ -1,0 +1,18 @@
+// sequelize-cli runs the compiled migrations: run npm run build first.
+const fs = require('node:fs')
+const path = require('node:path')
+
+const DATABASE = path.resolve('dist/platform/database')
+const MIGRATIONS = path.join(DATABASE, 'migrations')
+const SEEDERS = path.join(DATABASE, 'seeders')
+
+// tsc emits no folder until a module has its first migration or seeder, and
+// sequelize-cli fails on a missing one.
+fs.mkdirSync(MIGRATIONS, { recursive: true })
+fs.mkdirSync(SEEDERS, { recursive: true })
+
+module.exports = {
+  config: path.join(DATABASE, 'cli-config.js')
+  , 'migrations-path': MIGRATIONS
+  , 'seeders-path': SEEDERS
+}

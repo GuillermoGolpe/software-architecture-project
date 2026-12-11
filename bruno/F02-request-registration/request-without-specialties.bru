@@ -1,0 +1,27 @@
+meta {
+  name: Request without specialties
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/farmers/registration-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "fullName": "Ana Pérez",
+    "specialties": []
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_REGISTRATION_REQUEST
+}

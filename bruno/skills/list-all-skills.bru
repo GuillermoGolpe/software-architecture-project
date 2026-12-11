@@ -1,0 +1,28 @@
+meta {
+  name: The Admin still sees the disabled Skill
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/skills/all
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("the full catalog keeps the Skill, disabled", function () {
+    const skill = res.body.find((item) => item.id === bru.getVar("skillId"))
+    expect(skill).to.not.be.undefined
+    expect(skill.enabled).to.equal(false)
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

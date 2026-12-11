@@ -1,0 +1,27 @@
+meta {
+  name: Log in as the first Farmer
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{firstFighterEmail}}",
+    "password": "demo-password"
+  }
+}
+
+script:post-response {
+  bru.setVar("firstFighterToken", res.body.token)
+}
+
+assert {
+  res.status: eq 201
+  res.body.token: isString
+}

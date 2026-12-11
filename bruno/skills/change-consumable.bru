@@ -1,0 +1,26 @@
+meta {
+  name: Try to make the Skill not consumable
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/skills/{{skillId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "consumable": false
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq CONSUMABLE_NOT_EDITABLE
+}

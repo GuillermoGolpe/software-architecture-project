@@ -1,0 +1,20 @@
+meta {
+  name: Switch off the rule once the battle released it
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules/{{battleRuleId}}/switch-off
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.inForce: eq false
+}

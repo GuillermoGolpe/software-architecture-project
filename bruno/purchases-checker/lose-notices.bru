@@ -1,0 +1,19 @@
+meta {
+  name: The gateway loses its notices
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/delivery
+  body: json
+  auth: none
+}
+
+body:json {
+  { "delivery": "lost" }
+}
+
+assert {
+  res.status: eq 200
+}

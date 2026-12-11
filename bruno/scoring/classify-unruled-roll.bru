@@ -1,0 +1,27 @@
+meta {
+  name: Classify it as Social, positive, minor
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{unruledRollId}}/classification
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "category": "Social",
+    "impact": "positive",
+    "magnitude": "minor"
+  }
+}
+
+assert {
+  res.status: eq 201
+}

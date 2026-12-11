@@ -1,0 +1,20 @@
+meta {
+  name: Delete a category that a rule in force uses
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/categories/{{categoryId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq CATEGORY_IN_USE
+}

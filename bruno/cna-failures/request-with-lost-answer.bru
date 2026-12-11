@@ -1,0 +1,31 @@
+meta {
+  name: Ask while the first answer is lost
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/farmers/registration-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{cnaFailuresToken}}
+}
+
+body:json {
+  {
+    "fullName": "Ana Pérez",
+    "specialties": ["aura de fuego"]
+  }
+}
+
+script:post-response {
+  bru.setVar('cnaFailuresRequestId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq PENDING
+}

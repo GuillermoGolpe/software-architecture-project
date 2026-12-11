@@ -1,0 +1,20 @@
+meta {
+  name: Cancel the battle of tomorrow
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/battles/{{futureBattleId}}/cancel
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq CANCELLED
+}

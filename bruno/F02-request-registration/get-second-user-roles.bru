@@ -1,0 +1,20 @@
+meta {
+  name: The second user is not a Farmer
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/users/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{secondFarmerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.roles: notContains FARMER
+}

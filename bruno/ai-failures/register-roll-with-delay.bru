@@ -1,0 +1,39 @@
+meta {
+  name: Register a roll with the AI late
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{delayedRollIdKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Ayudé a mi vecina a mudarse"
+  }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('delayedRollIdKey', uuidv4())
+}
+
+script:post-response {
+  bru.setVar('delayedRollId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq PENDING
+}

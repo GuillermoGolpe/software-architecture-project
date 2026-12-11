@@ -1,0 +1,16 @@
+meta {
+  name: Authentication failures
+  seq: 17
+}
+
+docs {
+  Each mode of the authentication simulator, seen from the backend (R3, R4,
+  R8). The backend calls the service with a timeout of 2 s per attempt, two
+  retries and a circuit breaker (ADR-0003). The failures are kept apart by
+  calls that work, so the circuit never opens and the next folder starts
+  clean.
+
+  In reject mode the simulator answers 401 to everything. A login gets the
+  same 401 as a wrong password, because that is what the service says; a
+  registration gets 502, because the service refused to create the account.
+}

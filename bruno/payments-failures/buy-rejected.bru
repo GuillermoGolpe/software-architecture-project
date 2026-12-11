@@ -1,0 +1,33 @@
+meta {
+  name: Buy while the gateway rejects
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{paymentsFailuresKey}}
+}
+
+auth:bearer {
+  token: {{paymentsFailuresToken}}
+}
+
+body:json {
+  { "skillId": "{{doubleAuraId}}" }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('paymentsFailuresKey', uuidv4())
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq REJECTED
+}

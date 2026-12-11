@@ -1,0 +1,33 @@
+meta {
+  name: Classify it as Cringe, negative, medium
+  type: http
+  seq: 35
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{cappedRollId}}/classification
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "category": "Cringe",
+    "impact": "negative",
+    "magnitude": "medium"
+  }
+}
+
+script:pre-request {
+  const { waitForRolls } = require('./lib/wait-for-rolls')
+  await waitForRolls(bru, [bru.getVar('cappedRollId')], bru.getVar('farmerToken')
+    , 30, 1000)
+}
+
+assert {
+  res.status: eq 201
+}

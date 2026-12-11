@@ -1,0 +1,34 @@
+meta {
+  name: The farmer tries to moderate a roll of their battle
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{classifiedRollId}}/classification
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "category": "Académica",
+    "impact": "positive",
+    "magnitude": "epic"
+  }
+}
+
+docs {
+  Nobody moderates a battle they play, not even a roll of their own
+  (feature stage-4-moderation, D3). The roll is still in review, so the
+  403 can only come from that rule.
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq MODERATOR_IN_BATTLE
+}

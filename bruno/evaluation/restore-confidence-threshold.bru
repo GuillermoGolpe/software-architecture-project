@@ -1,0 +1,31 @@
+meta {
+  name: Restore the confidence minimum
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/evaluation/confidence-threshold
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+docs {
+  Back to the minimum it had before the change, so the rest of the demo
+  evaluates as always.
+}
+
+body:json {
+  {
+    "confidenceThreshold": {{previousThreshold}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.confidenceThreshold: eq {{previousThreshold}}
+}

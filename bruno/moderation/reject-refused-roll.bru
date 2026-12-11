@@ -1,0 +1,33 @@
+meta {
+  name: Reject the roll the AI refused in ai-failures
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{refusedRollId}}/rejection
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+docs {
+  The roll that the simulator refused went to review in ai-failures. A
+  moderator takes it out, so the rolls in review do not pile up run after run
+  and the list of the moderator always shows the new ones.
+}
+
+body:json {
+  {
+    "reason": "La IA no pudo evaluarla y no describe una acción concreta"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.rollId: eq {{refusedRollId}}
+  res.body.decision: eq REJECTED
+}

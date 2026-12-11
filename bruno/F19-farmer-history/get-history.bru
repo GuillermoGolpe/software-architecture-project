@@ -1,0 +1,60 @@
+meta {
+  name: The history explains the score
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/farmers/{{historyFarmerId}}/history
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+docs {
+  The compensations come from F18-dispute-event and F16-second-chance, which
+  run before in bruno:simulator over the same database: the seeders load
+  none. Run alone on a freshly seeded database, the history has no
+  compensation to explain.
+}
+
+assert {
+  res.status: eq 200
+  res.body.changes: isArray
+  res.body.changes[0].roll.description: isString
+  res.body.changes[0].evaluation.category: isString
+  res.body.changes[0].event.baseValue: isNumber
+  res.body.changes[0].disputes: isArray
+}
+
+tests {
+  test("its score is the one of the global ranking", function () {
+    expect(res.body.score).to.equal(bru.getVar('globalScore'))
+  })
+
+  test("each change says what it explains", function () {
+    res.body.changes.forEach((row) => {
+      expect(row.change.eventId).to.equal(row.event.id)
+      expect(row.roll.id).to.equal(row.event.rollId)
+      expect(row.evaluation.id).to.equal(row.event.sourceId)
+    })
+  })
+
+  test("each compensation says why: an annulled dispute or a Second Chance", function () {
+    const compensations = res.body.changes.filter((row) => row.change.kind === 'compensation')
+    expect(compensations.length).to.be.above(0)
+    compensations.forEach((row) => {
+      const annulled = row.disputes.some((dispute) =>
+        dispute.resolution !== null && dispute.resolution.decision === 'ANNULLED')
+      expect(annulled || row.secondChance !== null).to.equal(true)
+    })
+  })
+
+  test("the newest change comes first", function () {
+    const created = res.body.changes.map((row) => row.change.createdAt)
+    expect(created).to.deep.equal([...created].sort().reverse())
+  })
+}

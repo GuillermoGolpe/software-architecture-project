@@ -1,0 +1,33 @@
+meta {
+  name: Create a Skill without being Admin
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/skills
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "name": "{{skillName}}",
+    "description": "Duplica el siguiente evento positivo",
+    "price": 500,
+    "validFrom": "2026-01-01T00:00:00.000Z",
+    "effect": "MULTIPLY",
+    "effectValue": 2,
+    "conditions": { "impact": "positive" },
+    "consumable": true
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq FORBIDDEN
+}

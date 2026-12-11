@@ -1,0 +1,23 @@
+meta {
+  name: Log in while the service is down
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{farmerEmail}}",
+    "password": "{{farmerPassword}}"
+  }
+}
+
+assert {
+  res.status: eq 503
+  res.body.error.code: eq AUTH_SERVICE_UNAVAILABLE
+}

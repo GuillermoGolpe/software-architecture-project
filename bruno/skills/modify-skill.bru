@@ -1,0 +1,27 @@
+meta {
+  name: Change the price of the Skill
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/skills/{{skillId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "price": 450
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.price: eq 450
+  res.body.effect: eq MULTIPLY
+}

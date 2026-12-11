@@ -1,0 +1,29 @@
+meta {
+  name: Register a second future Farmer
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{secondFarmerEmail}}",
+    "password": "demo-password",
+    "passwordConfirmation": "demo-password"
+  }
+}
+
+script:pre-request {
+  // A new email on every run, so the collection can run again on the same
+  // database.
+  bru.setVar("secondFarmerEmail", `second+${Date.now()}@example.com`)
+}
+
+assert {
+  res.status: eq 201
+}

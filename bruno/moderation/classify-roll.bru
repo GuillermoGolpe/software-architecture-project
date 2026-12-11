@@ -1,0 +1,35 @@
+meta {
+  name: Classify a roll in review
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{classifiedRollId}}/classification
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "category": "Social",
+    "impact": "positive",
+    "magnitude": "medium"
+  }
+}
+
+docs {
+  The roll goes to EVALUATED, and the notice for the scoring of stage 5 says
+  a moderator classified it.
+}
+
+assert {
+  res.status: eq 201
+  res.body.rollId: eq {{classifiedRollId}}
+  res.body.decision: eq CLASSIFIED
+  res.body.category: eq Social
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Register while the first answer is lost
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{authFailuresEmail}}",
+    "password": "demo-password",
+    "passwordConfirmation": "demo-password"
+  }
+}
+
+script:pre-request {
+  bru.setVar('authFailuresEmail', `auth-failures-${Date.now()}@test.demo`)
+}
+
+assert {
+  res.status: eq 201
+  res.body.email: eq {{authFailuresEmail}}
+}

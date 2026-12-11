@@ -1,0 +1,27 @@
+meta {
+  name: The Double Aura of the rejected roll is back
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("the unit armed in the rejected roll is available again", function () {
+    const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+    expect(item.available).to.equal(bru.getVar('doubleAuraAvailable'))
+    expect(item.reserved).to.equal(bru.getVar('doubleAuraReserved'))
+  })
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Set the CNA in success mode
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "success",
+    "delayMs": 0
+  }
+}
+
+assert {
+  res.status: eq 200
+}

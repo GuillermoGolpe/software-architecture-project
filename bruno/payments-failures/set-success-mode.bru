@@ -1,0 +1,19 @@
+meta {
+  name: Let the gateway answer again
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "success", "delayMs": 0 }
+}
+
+assert {
+  res.status: eq 200
+}

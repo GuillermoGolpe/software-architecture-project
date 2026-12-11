@@ -1,0 +1,19 @@
+meta {
+  name: Assign the Moderator role
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/users/{{moderatorId}}/roles/MODERATOR
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 204
+}

@@ -1,0 +1,20 @@
+meta {
+  name: The Organizer finishes it, which releases its rule
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/battles/{{closingBattleId}}/finish
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq FINISHED
+}

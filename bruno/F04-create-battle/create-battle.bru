@@ -1,0 +1,36 @@
+meta {
+  name: Create the battle
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/battles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+body:json {
+  {
+    "modality": "uno contra uno",
+    "startsAt": "{{battleStartsAt}}",
+    "durationMinutes": 60,
+    "participantIds": ["{{firstFighterId}}", "{{secondFighterId}}"],
+    "ruleIds": ["{{battleRuleId}}", "{{demoAcademicRuleId}}"]
+  }
+}
+
+script:post-response {
+  bru.setVar("battleId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq CREATED
+  res.body.participantIds: length 2
+  res.body.endsAt: isString
+}

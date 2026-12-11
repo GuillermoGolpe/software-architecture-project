@@ -1,0 +1,34 @@
+meta {
+  name: The farmer buys two Second Chance
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{secondChanceKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{secondChanceId}}", "units": 2 }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('secondChanceKey', uuidv4())
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq APPROVED
+  res.body.units: eq 2
+}

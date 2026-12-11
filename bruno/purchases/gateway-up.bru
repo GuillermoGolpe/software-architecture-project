@@ -1,0 +1,19 @@
+meta {
+  name: The gateway comes back
+  type: http
+  seq: 21
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "success", "delayMs": 0 }
+}
+
+assert {
+  res.status: eq 200
+}

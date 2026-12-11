@@ -1,0 +1,37 @@
+meta {
+  name: The last changes of the battle
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/changes?limit=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("the newest change comes first", function () {
+    const sequences = res.body.map((change) => change.sequence)
+    expect(sequences).to.deep.equal([...sequences].sort((a, b) => b - a))
+  })
+
+  test("each change says how its roll was classified", function () {
+    res.body.forEach((change) => {
+      expect(change.category).to.be.a("string")
+      expect(change).to.have.property("skillName")
+    })
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+  res.body.length: lte 5
+  res.body[0].kind: isString
+  res.body[0].scoreAfter: isNumber
+}

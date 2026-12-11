@@ -1,0 +1,27 @@
+meta {
+  name: Register a second user
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{cnaFailuresEmail}}",
+    "password": "demo-password",
+    "passwordConfirmation": "demo-password"
+  }
+}
+
+script:pre-request {
+  bru.setVar('cnaFailuresEmail', `cna-failures-${Date.now()}@test.demo`)
+}
+
+assert {
+  res.status: eq 201
+}

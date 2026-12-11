@@ -1,0 +1,19 @@
+meta {
+  name: Set the CNA in reject mode
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "reject", "delayMs": 0 }
+}
+
+assert {
+  res.status: eq 200
+}

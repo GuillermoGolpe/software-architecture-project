@@ -1,0 +1,22 @@
+meta {
+  name: Deliver every notice twice
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/delivery
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "delivery": "duplicate"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.delivery: eq duplicate
+}

@@ -1,0 +1,25 @@
+meta {
+  name: See the inventory before buying
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+  bru.setVar('doubleAuraBefore', item ? item.available : 0)
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

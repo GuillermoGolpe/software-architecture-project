@@ -1,0 +1,17 @@
+meta {
+  name: Get the request
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{cnaRequestId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq APPROVED
+  res.body.version: eq 4
+}

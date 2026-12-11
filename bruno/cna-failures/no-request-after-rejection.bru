@@ -1,0 +1,20 @@
+meta {
+  name: Nothing was kept
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/farmers/registration-requests/current
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{cnaFailuresToken}}
+}
+
+assert {
+  res.status: eq 404
+  res.body.error.code: eq REGISTRATION_REQUEST_NOT_FOUND
+}

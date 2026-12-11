@@ -1,0 +1,32 @@
+meta {
+  name: Gaming, negative, epic = -1500
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "category": "Gaming",
+    "impact": "negative",
+    "magnitude": "epic",
+    "value": -1500
+  }
+}
+
+script:post-response {
+  bru.setVar("momentsLossRuleId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+}

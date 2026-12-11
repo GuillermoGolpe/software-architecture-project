@@ -1,0 +1,23 @@
+meta {
+  name: Register a taken email with another password
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{authSimulatorUrl}}/accounts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{simulatorEmail}}",
+    "password": "another-password"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq EMAIL_ALREADY_REGISTERED
+}

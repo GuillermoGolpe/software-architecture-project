@@ -1,0 +1,30 @@
+meta {
+  name: Reuse the key without the Skill
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{skillRollKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Scored the winning goal from midfield"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq IDEMPOTENCY_KEY_REUSED
+}

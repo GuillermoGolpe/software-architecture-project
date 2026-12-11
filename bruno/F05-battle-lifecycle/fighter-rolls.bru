@@ -1,0 +1,39 @@
+meta {
+  name: The first Farmer rolls while licensed
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/battles/{{battleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{f05RollKey}}
+}
+
+auth:bearer {
+  token: {{firstFighterToken}}
+}
+
+body:json {
+  {
+    "description": "Scored the winning goal in the last minute"
+  }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('f05RollKey', uuidv4())
+}
+
+script:post-response {
+  bru.setVar('earlierRollId', res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq PENDING
+}

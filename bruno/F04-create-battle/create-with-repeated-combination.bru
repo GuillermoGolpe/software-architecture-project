@@ -1,0 +1,30 @@
+meta {
+  name: Create with two rules of the same combination
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/battles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+body:json {
+  {
+    "modality": "uno contra uno",
+    "startsAt": "{{battleStartsAt}}",
+    "durationMinutes": 60,
+    "participantIds": ["{{firstFighterId}}", "{{secondFighterId}}"],
+    "ruleIds": ["{{battleRuleId}}", "{{demoRuleInUseId}}"]
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq REPEATED_RULE_COMBINATION
+}

@@ -1,0 +1,31 @@
+meta {
+  name: The rival disputes the same event again
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/disputes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{rivalToken}}
+}
+
+body:json {
+  {
+    "eventId": "{{epicEventId}}",
+    "reason": "Insisto"
+  }
+}
+
+docs {
+  One dispute per participant and event (ADR-0015, point 4).
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq EVENT_ALREADY_DISPUTED
+}

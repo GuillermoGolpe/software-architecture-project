@@ -1,0 +1,19 @@
+meta {
+  name: Assign the Organizer role
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/users/{{userId}}/roles/ORGANIZER
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 204
+}

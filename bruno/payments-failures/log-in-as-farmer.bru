@@ -1,0 +1,26 @@
+meta {
+  name: Log in as the Farmer
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{farmerEmail}}",
+    "password": "{{farmerPassword}}"
+  }
+}
+
+script:post-response {
+  bru.setVar('paymentsFailuresToken', res.body.token)
+}
+
+assert {
+  res.status: eq 201
+}

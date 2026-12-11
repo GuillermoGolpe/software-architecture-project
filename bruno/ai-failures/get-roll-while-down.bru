@@ -1,0 +1,35 @@
+meta {
+  name: The roll waits while the AI is down
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{downRollId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+docs {
+  The worker fails to reach the AI and BullMQ tries again later: the roll is
+  not lost and never goes to a moderator (ADR-0005, ADR-0006).
+
+  Live, send the next request right after this one. The wait is short on
+  purpose: after 3 failed calls the circuit opens for AI_OPEN_MS, the tries
+  of BullMQ run out while it is open, and the roll waits for the relay to
+  send it again (OUTBOX_RESEND_AFTER_MS). It is not lost, but it comes back
+  later than the next request waits.
+}
+
+script:pre-request {
+  await bru.sleep(3000)
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq PENDING
+}

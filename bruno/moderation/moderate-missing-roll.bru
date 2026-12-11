@@ -1,0 +1,26 @@
+meta {
+  name: Reject a roll that does not exist
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{missingRollId}}/rejection
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "reason": "No es una acción concreta"
+  }
+}
+
+assert {
+  res.status: eq 404
+  res.body.error.code: eq ROLL_NOT_FOUND
+}

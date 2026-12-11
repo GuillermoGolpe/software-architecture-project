@@ -1,0 +1,20 @@
+meta {
+  name: Switch off a rule that the demo battle uses
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules/{{demoRuleInUseId}}/switch-off
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq SCORING_RULE_IN_USE
+}

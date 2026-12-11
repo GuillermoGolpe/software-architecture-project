@@ -1,0 +1,30 @@
+meta {
+  name: Create with one participant
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/battles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+body:json {
+  {
+    "modality": "uno contra uno",
+    "startsAt": "{{battleStartsAt}}",
+    "durationMinutes": 60,
+    "participantIds": ["{{firstFighterId}}"],
+    "ruleIds": ["{{battleRuleId}}"]
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_BATTLE
+}

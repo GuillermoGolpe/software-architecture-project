@@ -1,0 +1,19 @@
+meta {
+  name: Set a delay longer than the timeout
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "delay", "delayMs": 3000 }
+}
+
+assert {
+  res.status: eq 200
+}

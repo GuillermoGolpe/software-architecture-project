@@ -1,0 +1,31 @@
+meta {
+  name: The farmer disputes the event already annulled
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/disputes
+  auth: bearer
+  body: json
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "eventId": "{{epicEventId}}",
+    "reason": "Quiero mi aura de vuelta"
+  }
+}
+
+docs {
+  An annulled event admits no more actions (ADR-0015, point 3).
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq EVENT_ALREADY_ANNULLED
+}

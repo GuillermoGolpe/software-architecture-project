@@ -1,0 +1,25 @@
+meta {
+  name: The score of the farmer before the dispute
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/ranking
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  const farmer = res.body.find((score) => score.farmerId === bru.getVar('epicFarmerId'))
+  bru.setVar('farmerScoreBefore', farmer.score)
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

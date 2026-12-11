@@ -1,0 +1,26 @@
+meta {
+  name: The score of the farmer in the global ranking
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/farmers/ranking
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  const row = res.body.find((entry) =>
+    entry.farmerId === bru.getVar('historyFarmerId'))
+  bru.setVar('globalScore', row ? row.score : 0)
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

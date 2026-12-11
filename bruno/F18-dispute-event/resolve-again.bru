@@ -1,0 +1,30 @@
+meta {
+  name: The moderator resolves the same dispute again
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/disputes/{{epicDisputeId}}/resolution
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "decision": "CONFIRMED"
+  }
+}
+
+docs {
+  The first resolution wins and nothing changes (R4).
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq DISPUTE_ALREADY_RESOLVED
+}

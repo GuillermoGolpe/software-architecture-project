@@ -1,0 +1,33 @@
+meta {
+  name: Create a rule that only this battle takes
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "category": "Deportiva",
+    "impact": "positive",
+    "magnitude": "epic",
+    "value": 900
+  }
+}
+
+script:post-response {
+  bru.setVar("battleRuleId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+  res.body.inForce: eq true
+}

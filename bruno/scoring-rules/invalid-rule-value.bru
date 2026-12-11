@@ -1,0 +1,29 @@
+meta {
+  name: Create a rule with a negative value for a positive impact
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "category": "{{categoryName}}",
+    "impact": "positive",
+    "magnitude": "minor",
+    "value": -50
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_SCORING_RULE
+}

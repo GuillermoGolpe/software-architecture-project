@@ -1,0 +1,26 @@
+meta {
+  name: Wait for both rolls in review
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{epicRollId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  const { waitForRolls } = require('./lib/wait-for-rolls')
+  const rollIds = [bru.getVar('epicRollId'), bru.getVar('unruledRollId')]
+  await waitForRolls(bru, rollIds, bru.getVar('farmerToken'), 30, 1000)
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IN_REVIEW
+}

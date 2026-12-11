@@ -1,0 +1,24 @@
+meta {
+  name: The epic event that the moderator annulled cannot be reprocessed
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/rolls/{{epicRollId}}/second-chance
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{secondChanceId}}" }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq EVENT_ALREADY_ANNULLED
+}

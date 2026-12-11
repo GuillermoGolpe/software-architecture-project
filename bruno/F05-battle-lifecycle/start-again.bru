@@ -1,0 +1,20 @@
+meta {
+  name: Start it again
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/battles/{{battleId}}/start
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq INVALID_TRANSITION
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Log in with the delay: it works, slower
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{farmerEmail}}",
+    "password": "{{farmerPassword}}"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.token: isString
+  res.responseTime: gte 1000
+}

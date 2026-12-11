@@ -1,0 +1,20 @@
+meta {
+  name: A user who is not Admin assigns a role
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/users/{{userId}}/roles/ADMIN
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq FORBIDDEN
+}

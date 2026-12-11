@@ -1,0 +1,21 @@
+meta {
+  name: Switch off a rule that no battle uses
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/scoring-rules/{{ruleId}}/switch-off
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{ruleId}}
+  res.body.inForce: eq false
+}

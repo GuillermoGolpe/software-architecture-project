@@ -1,0 +1,29 @@
+meta {
+  name: Set success mode
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{authSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "success",
+    "delayMs": 0
+  }
+}
+
+script:pre-request {
+  // A new email on every run, so the collection can run again without
+  // deleting the accounts file.
+  bru.setVar("simulatorEmail", `ana+${Date.now()}@example.com`)
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq success
+}

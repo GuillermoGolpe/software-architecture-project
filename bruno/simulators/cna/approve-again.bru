@@ -1,0 +1,22 @@
+meta {
+  name: Approve an approved request
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{cnaRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "APPROVED"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq INVALID_TRANSITION
+}

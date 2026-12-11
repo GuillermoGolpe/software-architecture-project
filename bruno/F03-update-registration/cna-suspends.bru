@@ -1,0 +1,22 @@
+meta {
+  name: The CNA suspends the Farmer
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/registration-requests/{{registrationRequestId}}/status
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "SUSPENDED"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.version: eq 3
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Register the first Farmer
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{firstFighterEmail}}",
+    "password": "demo-password",
+    "passwordConfirmation": "demo-password"
+  }
+}
+
+script:pre-request {
+  // A new email on every run, so the collection can run again on the same
+  // database.
+  bru.setVar("firstFighterEmail", `firstFighter+${Date.now()}@example.com`)
+}
+
+script:post-response {
+  bru.setVar("firstFighterId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+}

@@ -1,0 +1,37 @@
+meta {
+  name: A new battle takes the new rule
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/battles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+body:json {
+  {
+    "modality": "uno contra uno",
+    "startsAt": "{{versionsStartsAt}}",
+    "durationMinutes": 600,
+    "participantIds": ["{{momentsFarmerId}}", "{{momentsRivalId}}"],
+    "ruleIds": ["{{newGainRuleId}}"]
+  }
+}
+
+script:pre-request {
+  bru.setVar("versionsStartsAt", new Date(Date.now() - 60000).toISOString())
+}
+
+script:post-response {
+  bru.setVar("versionsBattleId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+}

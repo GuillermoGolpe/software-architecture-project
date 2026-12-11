@@ -1,0 +1,26 @@
+meta {
+  name: Evaluate rejected
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{aiSimulatorUrl}}/evaluations
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "text": "Won the duel without taking damage",
+    "categories": [
+      { "name": "combat", "description": "Fights and duels" },
+      { "name": "style", "description": "Looks and attitude" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body.error.code: eq AI_REJECTED
+}

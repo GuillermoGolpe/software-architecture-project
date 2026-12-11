@@ -1,0 +1,27 @@
+meta {
+  name: Classify it as Deportiva, positive, epic
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{epicRollId}}/classification
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "category": "Deportiva",
+    "impact": "positive",
+    "magnitude": "epic"
+  }
+}
+
+assert {
+  res.status: eq 201
+}

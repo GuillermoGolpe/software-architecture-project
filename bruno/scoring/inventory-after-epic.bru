@@ -1,0 +1,27 @@
+meta {
+  name: The Double Aura that applied was consumed
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("one Double Aura less, and none left reserved by this roll", function () {
+    const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+    expect(item.available).to.equal(bru.getVar('doubleAuraAvailable') - 1)
+    expect(item.reserved).to.equal(bru.getVar('doubleAuraReserved'))
+  })
+}
+
+assert {
+  res.status: eq 200
+}

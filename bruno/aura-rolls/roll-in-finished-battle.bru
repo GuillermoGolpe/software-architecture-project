@@ -1,0 +1,31 @@
+meta {
+  name: Roll in a finished battle
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/battles/{{finishedBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: 6f1c2a40-0000-4000-8000-0000000000aa
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Late roll after the battle ended",
+    "evidence": "https://example.com/aura-video"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq BATTLE_NOT_ACTIVE
+}

@@ -1,0 +1,14 @@
+meta {
+  name: Payments failures
+  seq: 19
+}
+
+docs {
+  Each mode of the payments simulator when a Farmer starts a purchase (F14,
+  F15, R3, R4, R8). The purchase is saved before calling the gateway, so it
+  is never lost: if the gateway does not answer, the backend answers 202 and
+  the notice of the gateway or the purchases checker settles it later. The
+  gateway takes the id of the purchase, so the retries of the backend never
+  charge twice. The gateway down, its lost and duplicated notices and the
+  double click are shown in purchases.
+}

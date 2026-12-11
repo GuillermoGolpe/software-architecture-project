@@ -1,0 +1,27 @@
+meta {
+  name: The armed unit is reserved
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("one Double Aura moved from available to reserved", function () {
+    const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+    expect(item.available).to.equal(bru.getVar('doubleAuraAvailable') - 1)
+    expect(item.reserved).to.equal(bru.getVar('doubleAuraReserved') + 1)
+  })
+}
+
+assert {
+  res.status: eq 200
+}

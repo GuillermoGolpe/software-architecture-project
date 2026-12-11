@@ -1,0 +1,30 @@
+meta {
+  name: A new battle rejects the suspended Farmer
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/battles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+body:json {
+  {
+    "modality": "uno contra uno",
+    "startsAt": "{{battleStartsAt}}",
+    "durationMinutes": 60,
+    "participantIds": ["{{firstFighterId}}", "{{secondFighterId}}"],
+    "ruleIds": ["{{battleRuleId}}"]
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq FARMERS_NOT_ENABLED
+}

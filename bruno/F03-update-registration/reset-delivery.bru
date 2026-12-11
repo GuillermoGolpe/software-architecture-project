@@ -1,0 +1,22 @@
+meta {
+  name: Set normal delivery again
+  type: http
+  seq: 11
+}
+
+put {
+  url: {{cnaSimulatorUrl}}/control/delivery
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "delivery": "normal"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.delivery: eq normal
+}

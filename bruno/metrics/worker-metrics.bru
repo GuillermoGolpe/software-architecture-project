@@ -1,0 +1,18 @@
+meta {
+  name: The evaluation worker exposes its metrics
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{workerMetricsUrl}}/metrics
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body: contains auramax_rolls_resolved_total
+  res.body: contains auramax_evaluation_seconds_bucket
+  res.body: contains auramax_external_call_seconds_bucket
+}

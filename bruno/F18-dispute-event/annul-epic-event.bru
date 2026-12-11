@@ -1,0 +1,27 @@
+meta {
+  name: The moderator annuls the epic event
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/disputes/{{epicDisputeId}}/resolution
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "decision": "ANNULLED"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.disputeId: eq {{epicDisputeId}}
+  res.body.decision: eq ANNULLED
+}

@@ -1,0 +1,20 @@
+meta {
+  name: The organizer finishes the battle of F11, which releases its rules
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/battles/{{momentsBattleId}}/finish
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{organizerToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq FINISHED
+}

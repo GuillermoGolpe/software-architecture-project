@@ -1,0 +1,26 @@
+meta {
+  name: Repeat the same registration request
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{cnaSimulatorUrl}}/registration-requests
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": "{{cnaRequestId}}",
+    "fullName": "Ana Pérez",
+    "specialties": ["aura de fuego", "farmeo nocturno"],
+    "callbackUrl": "{{baseUrl}}/cna/notifications"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq PENDING
+  res.body.version: eq 1
+}

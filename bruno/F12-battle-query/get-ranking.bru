@@ -1,0 +1,39 @@
+meta {
+  name: The ranking of the battle
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/ranking
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  bru.setVar('battleRanking', res.body)
+}
+
+tests {
+  test("the farmer has at least the 1000 of the event", function () {
+    const farmer = res.body.find((row) => row.score >= 1000)
+    expect(farmer).to.not.equal(undefined)
+  })
+
+  test("the positions follow the scores", function () {
+    res.body.forEach((row) => {
+      const ahead = res.body.filter((other) => other.score > row.score)
+      expect(row.position).to.equal(ahead.length + 1)
+    })
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+  res.body[0].position: eq 1
+}

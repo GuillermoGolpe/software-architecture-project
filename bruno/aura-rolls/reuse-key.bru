@@ -1,0 +1,31 @@
+meta {
+  name: Reuse the key for another roll
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/battles/{{activeBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{rollKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "description": "Something else entirely",
+    "evidence": "https://example.com/aura-video"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq IDEMPOTENCY_KEY_REUSED
+}

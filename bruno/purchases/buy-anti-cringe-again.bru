@@ -1,0 +1,33 @@
+meta {
+  name: Buy Anti-Cringe again
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{antiCringeAgainKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{antiCringeId}}" }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('antiCringeAgainKey', uuidv4())
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq SKILL_ALREADY_OWNED
+}

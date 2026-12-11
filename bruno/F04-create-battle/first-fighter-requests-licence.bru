@@ -1,0 +1,30 @@
+meta {
+  name: The first Farmer requests the licence
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/farmers/registration-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{firstFighterToken}}
+}
+
+body:json {
+  {
+    "fullName": "Ana Pérez",
+    "specialties": ["aura de fuego"]
+  }
+}
+
+script:post-response {
+  bru.setVar("firstFighterRequestId", res.body.id)
+}
+
+assert {
+  res.status: eq 201
+}

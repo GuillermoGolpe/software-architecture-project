@@ -1,0 +1,26 @@
+meta {
+  name: Get the roll
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{rollId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+docs {
+  With the worker up, the roll may already be evaluated: that it starts
+  PENDING is shown by register-roll.
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{rollId}}
+  res.body.status: in PENDING,EVALUATED,IN_REVIEW,REJECTED
+}

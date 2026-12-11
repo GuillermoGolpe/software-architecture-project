@@ -1,0 +1,20 @@
+meta {
+  name: The Admin removes their own Admin role
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/users/{{adminId}}/roles/ADMIN
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq CANNOT_CHANGE_OWN_ROLES
+}

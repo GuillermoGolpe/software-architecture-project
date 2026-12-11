@@ -1,0 +1,33 @@
+meta {
+  name: A roll of the new battle is worth 2000
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{versionsRollId}}/event
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:pre-request {
+  const { classifiedRoll } = require('./lib/classified-roll')
+  bru.setVar('versionsRollId', await classifiedRoll(bru, {
+    battleId: bru.getVar('versionsBattleId')
+    , token: bru.getVar('farmerToken')
+    , moderatorToken: bru.getVar('moderatorToken')
+    , description: 'Gané el torneo de ajedrez online otra vez'
+    , classification: { category: 'Gaming', impact: 'positive'
+      , magnitude: 'epic' }
+  }))
+}
+
+assert {
+  res.status: eq 200
+  res.body.appliedRuleId: eq {{newGainRuleId}}
+  res.body.baseValue: eq 2000
+}

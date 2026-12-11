@@ -1,0 +1,33 @@
+meta {
+  name: The farmer buys another Double Aura, to arm on a loss
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/purchases
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{lossDoubleAuraKey}}
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{doubleAuraId}}", "units": 1 }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('lossDoubleAuraKey', uuidv4())
+}
+
+assert {
+  res.status: eq 201
+  res.body.status: eq APPROVED
+}

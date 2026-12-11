@@ -1,0 +1,23 @@
+meta {
+  name: The AI comes back
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{aiSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "mode": "success",
+    "delayMs": 0
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.mode: eq success
+}

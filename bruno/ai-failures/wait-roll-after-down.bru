@@ -1,0 +1,30 @@
+meta {
+  name: The roll is evaluated when the AI comes back
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/rolls/{{downRollId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+docs {
+  The next try of BullMQ reaches the AI, a few seconds later.
+}
+
+script:pre-request {
+  const { waitForRolls } = require('./lib/wait-for-rolls')
+  await waitForRolls(bru, [bru.getVar('downRollId')]
+    , bru.getVar('farmerToken'), 30, 1000)
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq EVALUATED
+}

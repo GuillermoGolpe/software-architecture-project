@@ -1,0 +1,31 @@
+meta {
+  name: Reject the roll that was already classified
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/moderation/rolls/{{classifiedRollId}}/rejection
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{moderatorToken}}
+}
+
+body:json {
+  {
+    "reason": "Llega tarde"
+  }
+}
+
+docs {
+  The first decision wins: the roll is no longer in review, so nothing
+  changes.
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq ROLL_NOT_IN_REVIEW
+}

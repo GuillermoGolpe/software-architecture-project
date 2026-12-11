@@ -1,0 +1,35 @@
+meta {
+  name: A roll before the battle starts is rejected (F5)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/battles/{{futureBattleId}}/rolls
+  body: json
+  auth: bearer
+}
+
+headers {
+  Idempotency-Key: {{f05RollKey}}
+}
+
+auth:bearer {
+  token: {{firstFighterToken}}
+}
+
+body:json {
+  {
+    "description": "Scored the winning goal in the last minute"
+  }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid')
+  bru.setVar('f05RollKey', uuidv4())
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq BATTLE_NOT_ACTIVE
+}

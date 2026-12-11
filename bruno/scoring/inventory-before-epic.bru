@@ -1,0 +1,32 @@
+meta {
+  name: See the inventory before arming the Double Aura
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+  bru.setVar('doubleAuraAvailable', item ? item.available : 0)
+  bru.setVar('doubleAuraReserved', item ? item.reserved : 0)
+}
+
+tests {
+  test("the farmer has a Double Aura to arm", function () {
+    expect(bru.getVar('doubleAuraAvailable')).to.be.above(0)
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

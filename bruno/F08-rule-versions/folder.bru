@@ -1,0 +1,13 @@
+meta {
+  name: F08 Rule versions
+  seq: 24
+}
+
+docs {
+  Runs right after F11, in the same run (npm run api-test:simulator): it
+  reuses its battle, its rules, its organizer and its moderator. A rule is
+  never edited: to change a value, the Admin switches it off and creates
+  another, and a battle takes the rules in force when it is created
+  (ADR-0010). The new value applies to the new battle, and the old events
+  keep the rule and the value they used (F8).
+}

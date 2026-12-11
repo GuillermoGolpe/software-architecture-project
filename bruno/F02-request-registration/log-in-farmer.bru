@@ -1,0 +1,27 @@
+meta {
+  name: Log in as the future Farmer
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{applicantEmail}}",
+    "password": "demo-password"
+  }
+}
+
+script:post-response {
+  bru.setVar("farmerToken", res.body.token)
+}
+
+assert {
+  res.status: eq 201
+  res.body.token: isString
+}

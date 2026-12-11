@@ -1,0 +1,19 @@
+meta {
+  name: Set the authentication service back in success mode
+  type: http
+  seq: 14
+}
+
+put {
+  url: {{authSimulatorUrl}}/control/mode
+  body: json
+  auth: none
+}
+
+body:json {
+  { "mode": "success", "delayMs": 0 }
+}
+
+assert {
+  res.status: eq 200
+}

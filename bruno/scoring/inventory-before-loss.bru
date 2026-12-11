@@ -1,0 +1,26 @@
+meta {
+  name: See the inventory before arming it on a loss
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{baseUrl}}/inventory
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+script:post-response {
+  const item = res.body.find((skill) => skill.skillId === bru.getEnvVar('doubleAuraId'))
+  bru.setVar('lossDoubleAuraAvailable', item ? item.available : 0)
+  bru.setVar('lossDoubleAuraReserved', item ? item.reserved : 0)
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

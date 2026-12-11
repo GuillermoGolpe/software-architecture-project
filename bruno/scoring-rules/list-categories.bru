@@ -1,0 +1,27 @@
+meta {
+  name: List the categories
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/categories
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+tests {
+  test("any logged in user sees the new category", function () {
+    const ids = res.body.map((category) => category.id)
+    expect(ids).to.include(bru.getVar("categoryId"))
+  })
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Approve the new payments
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{paymentsSimulatorUrl}}/control/outcome
+  body: json
+  auth: none
+}
+
+body:json {
+  { "outcome": "approve" }
+}
+
+assert {
+  res.status: eq 200
+}

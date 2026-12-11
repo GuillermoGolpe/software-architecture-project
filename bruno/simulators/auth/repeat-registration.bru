@@ -1,0 +1,23 @@
+meta {
+  name: Repeat registration with the same password
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{authSimulatorUrl}}/accounts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{simulatorEmail}}",
+    "password": "demo-password"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.sub: eq {{simulatorSub}}
+}

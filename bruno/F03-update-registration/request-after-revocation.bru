@@ -1,0 +1,27 @@
+meta {
+  name: Request again after the revocation
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/farmers/registration-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  {
+    "fullName": "Ana Pérez",
+    "specialties": ["aura de fuego", "farmeo nocturno"]
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq REGISTRATION_REVOKED
+}

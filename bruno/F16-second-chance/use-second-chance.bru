@@ -1,0 +1,26 @@
+meta {
+  name: The farmer reprocesses the unruled roll
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/rolls/{{unruledRollId}}/second-chance
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{farmerToken}}
+}
+
+body:json {
+  { "skillId": "{{secondChanceId}}" }
+}
+
+assert {
+  res.status: eq 202
+  res.body.roll.id: eq {{unruledRollId}}
+  res.body.roll.status: eq PENDING
+  res.body.invalidatedEventId: eq {{unruledEventId}}
+}

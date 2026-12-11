@@ -1,0 +1,27 @@
+meta {
+  name: Log in as the Organizer
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{organizerEmail}}",
+    "password": "demo-password"
+  }
+}
+
+script:post-response {
+  bru.setVar("organizerToken", res.body.token)
+}
+
+assert {
+  res.status: eq 201
+  res.body.token: isString
+}

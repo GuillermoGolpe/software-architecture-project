@@ -1,0 +1,13 @@
+meta {
+  name: Purchases checker
+  seq: 29
+}
+
+docs {
+  The purchase whose notice is lost, resolved by asking the gateway
+  (F14, F15, ADR-0012). Not part of npm run api-test: it needs short times
+  in .env, PURCHASES_CHECK_INTERVAL_MS=5000 and PURCHASES_CHECK_AFTER_MS=10000,
+  and the purchases-checker restarted with them (npx pm2 restart
+  purchases-checker --update-env). With the times of .env.example, it would
+  wait 15 minutes.
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Create a multiplier below 2
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/skills
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Half Aura",
+    "description": "No duplica nada",
+    "price": 100,
+    "validFrom": "2026-01-01T00:00:00.000Z",
+    "effect": "MULTIPLY",
+    "effectValue": 1,
+    "consumable": true
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_SKILL
+}

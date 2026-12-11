@@ -1,0 +1,23 @@
+meta {
+  name: Log in
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{authSimulatorUrl}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{simulatorEmail}}",
+    "password": "demo-password"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.token: isString
+}
